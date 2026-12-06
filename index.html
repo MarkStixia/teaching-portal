@@ -6,7 +6,6 @@
   <title>Учебный портал · БД и Демоэкзамен</title>
   <meta name="description" content="Видеоуроки по базам данных, SQL Server, Entity Framework и подготовке к демонстрационному экзамену 2024 и 2026." />
 
-  <!-- Мгновенная инициализация темы до отрисовки страницы (без мигания) -->
   <script>
     (function () {
       try {
@@ -19,12 +18,10 @@
     })();
   </script>
 
-  <!-- Google Fonts: Manrope (интерфейс), IBM Plex Mono (код и метаданные), Lora (редакционный акцент) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -55,46 +52,42 @@
   </script>
 
   <style>
-    /* Палитра светлой темы (бумага и хвойный зелёный) */
     :root {
-      --c-paper: 246 245 240;         /* #F6F5F0 */
-      --c-surface: 255 255 255;       /* #FFFFFF */
-      --c-surface-alt: 250 251 249;   /* #FAFBF9 */
-      --c-line: 226 225 216;          /* #E2E1D8 */
-      --c-ink: 24 26 24;              /* #181A18 */
-      --c-muted: 92 97 91;            /* #5C615B */
-      --c-forest: 29 91 58;           /* #1D5B3A */
-      --c-forest-solid: 29 91 58;     /* #1D5B3A */
-      --c-forest-hover: 20 66 41;     /* #144229 */
-      --c-sage: 230 240 234;          /* #E6F0EA */
-      --c-progress: 46 139 87;        /* #2E8B57 */
+      --c-paper: 246 245 240;
+      --c-surface: 255 255 255;
+      --c-surface-alt: 250 251 249;
+      --c-line: 226 225 216;
+      --c-ink: 24 26 24;
+      --c-muted: 92 97 91;
+      --c-forest: 31 122 76;
+      --c-forest-solid: 31 122 76;
+      --c-forest-hover: 22 91 56;
+      --c-sage: 230 242 235;
+      --c-progress: 31 122 76;
       color-scheme: light;
     }
 
-    /* Палитра тёмной темы (глубокий графит с изумрудно-хвойным оттенком) */
     html.dark {
-      --c-paper: 17 21 18;            /* #111512 */
-      --c-surface: 24 30 26;          /* #181E1A */
-      --c-surface-alt: 32 40 35;      /* #202823 */
-      --c-line: 43 53 47;             /* #2B352F */
-      --c-ink: 234 236 232;           /* #EAECE8 */
-      --c-muted: 164 176 168;         /* #A4B0A8 */
-      --c-forest: 76 175 120;         /* #4CAF78 */
-      --c-forest-solid: 56 148 96;    /* #389460 */
-      --c-forest-hover: 45 122 79;    /* #2D7A4F */
-      --c-sage: 32 40 35;             /* #202823 */
-      --c-progress: 76 175 120;       /* #4CAF78 */
+      --c-paper: 17 21 18;
+      --c-surface: 24 30 26;
+      --c-surface-alt: 32 40 35;
+      --c-line: 43 53 47;
+      --c-ink: 234 236 232;
+      --c-muted: 164 176 168;
+      --c-forest: 76 175 120;
+      --c-forest-solid: 56 148 96;
+      --c-forest-hover: 45 122 79;
+      --c-sage: 32 40 35;
+      --c-progress: 76 175 120;
       color-scheme: dark;
     }
 
-    /* Плавный переход цветов при переключении темы */
     body, header, footer, section, article, button, a, input {
       transition-property: background-color, border-color, color;
       transition-duration: 200ms;
       transition-timing-function: ease;
     }
 
-    /* Минимальные ключевые кадры для сдержанной редакционной анимации */
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
@@ -108,7 +101,7 @@
 
     .card-enter {
       opacity: 0;
-      animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes modalIn {
@@ -126,7 +119,6 @@
       animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Аккуратная полоса прокрутки для блоков кода */
     .code-scroll::-webkit-scrollbar {
       height: 6px;
       width: 6px;
@@ -146,10 +138,8 @@
 </head>
 <body class="bg-paper text-ink font-sans antialiased selection:bg-sage selection:text-forest overflow-x-hidden">
 
-  <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-line">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Логотип / название портала -->
       <a href="#top" class="flex items-center gap-3 group focus:outline-none">
         <span class="w-8 h-8 rounded-lg bg-forest-solid text-white font-mono text-xs font-semibold flex items-center justify-center tracking-tight transition-colors duration-200 group-hover:bg-forest-hover">
           DB
@@ -160,14 +150,12 @@
         </div>
       </a>
 
-      <!-- Основная навигация (Desktop) -->
       <nav class="hidden md:flex items-center gap-1" aria-label="Навигация по разделам">
-        <a href="#lessons" class="px-3.5 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-surface transition-colors">Видеоуроки</a>
-        <a href="#articles" class="px-3.5 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-surface transition-colors">Статьи</a>
-        <a href="#tips" class="px-3.5 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-surface transition-colors">Подсказки</a>
+        <button type="button" data-nav-tab="Все материалы" class="px-3.5 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-surface transition-colors">Видеоуроки</button>
+        <button type="button" data-nav-tab="Статьи и шпаргалки" class="px-3.5 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-surface transition-colors">Статьи</button>
+        <button type="button" data-nav-tab="Подсказки студентам" class="px-3.5 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-surface transition-colors">Подсказки</button>
       </nav>
 
-      <!-- Правые действия: переключатель темы и Telegram -->
       <div class="flex items-center gap-2">
         <button
           type="button"
@@ -176,11 +164,9 @@
           aria-label="Переключить тему оформления"
           title="Переключить тему"
         >
-          <!-- Иконка солнца (показывается в тёмной теме) -->
           <svg id="iconSun" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
           </svg>
-          <!-- Иконка луны (показывается в светлой теме) -->
           <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
           </svg>
@@ -199,21 +185,12 @@
         </a>
       </div>
     </div>
-
-    <!-- Мобильная навигация -->
-    <div class="md:hidden border-t border-line bg-paper px-4 py-2 flex items-center gap-1 overflow-x-auto">
-      <a href="#lessons" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-ink hover:bg-surface transition-colors whitespace-nowrap">Видеоуроки</a>
-      <a href="#articles" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink hover:bg-surface transition-colors whitespace-nowrap">Статьи</a>
-      <a href="#tips" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink hover:bg-surface transition-colors whitespace-nowrap">Подсказки</a>
-    </div>
   </header>
 
   <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <!-- ==================== ВВОДНЫЙ БЛОК (EDITORIAL HERO) ==================== -->
     <section class="pt-10 pb-10 sm:pt-14 sm:pb-12 border-b border-line">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
-        <!-- Левая колонка: заголовок и описание -->
         <div class="lg:col-span-7">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage text-forest font-mono text-xs font-medium mb-5">
             <span class="w-1.5 h-1.5 rounded-full bg-forest"></span>
@@ -229,7 +206,6 @@
           </p>
         </div>
 
-        <!-- Правая колонка: компактная панель прогресса студента -->
         <div class="lg:col-span-5">
           <div class="bg-surface border border-line rounded-2xl p-5 sm:p-6">
             <div class="flex items-start justify-between gap-4">
@@ -237,7 +213,7 @@
                 <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Прогресс обучения</p>
                 <p class="mt-1 text-2xl font-bold tracking-tight text-ink">
                   <span id="progressCount">0</span>
-                  <span class="text-muted font-normal text-lg">/ <span id="progressTotal">14</span> уроков</span>
+                  <span class="text-muted font-normal text-lg">/ <span id="progressTotal">15</span> уроков</span>
                 </p>
               </div>
               <span id="progressPercent" class="font-mono text-sm font-semibold text-forest bg-sage px-2.5 py-1 rounded-lg">
@@ -245,7 +221,6 @@
               </span>
             </div>
 
-            <!-- Полоса прогресса -->
             <div class="mt-4 h-2 w-full bg-paper rounded-full overflow-hidden border border-line/70">
               <div
                 id="progressBar"
@@ -269,25 +244,23 @@
       </div>
     </section>
 
-    <!-- ==================== РАЗДЕЛ 1: ВИДЕОУРОКИ ==================== -->
-    <section id="lessons" class="py-12 sm:py-16 border-b border-line scroll-mt-20">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+    <section id="catalog" class="py-10 sm:py-14 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-7">
         <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-forest mb-2">Раздел 01</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">Видеоуроки</h2>
-          <p class="mt-1.5 text-sm sm:text-base text-muted">Выберите тему или найдите нужный урок по ключевому слову.</p>
+          <p class="font-mono text-xs uppercase tracking-widest text-forest mb-1.5">База знаний</p>
+          <h2 id="sectionHeading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">Учебные материалы</h2>
+          <p id="sectionSubtitle" class="mt-1 text-sm sm:text-base text-muted">Выберите тему во вкладках или воспользуйтесь быстрым поиском.</p>
         </div>
 
-        <!-- Поле быстрого поиска -->
         <div class="relative w-full md:w-80">
           <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.05 6.05a7.5 7.5 0 0 0 10.6 10.6Z" />
           </svg>
           <input
             type="text"
-            id="lessonSearchInput"
-            placeholder="Поиск: JOIN, CAPTCHA, JSON..."
-            aria-label="Поиск по видеоурокам"
+            id="searchInput"
+            placeholder="Поиск: JOIN, CAPTCHA, JSON, EF..."
+            aria-label="Поиск по материалам"
             class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-surface border border-line text-sm text-ink placeholder:text-muted/75 focus:outline-none focus:border-forest focus:ring-2 focus:ring-sage transition-all"
           />
           <button
@@ -303,88 +276,22 @@
         </div>
       </div>
 
-      <!-- Вкладки тем со счётчиками -->
       <div
-        id="lessonTabs"
+        id="mainTabs"
         role="tablist"
-        aria-label="Фильтр видеоуроков по темам"
-        class="flex flex-wrap items-center gap-2 mb-8"
-      >
-        <!-- Генерируется через JS -->
-      </div>
+        aria-label="Разделы учебного портала"
+        class="flex flex-wrap items-center gap-2 mb-8 pb-6 border-b border-line"
+      ></div>
 
-      <!-- Сетка карточек видеоуроков -->
-      <div id="lessonsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Генерируется через JS -->
-      </div>
-
-      <!-- Пустое состояние при отсутствии результатов поиска -->
-      <div id="lessonsEmptyState" class="hidden bg-surface border border-line rounded-2xl p-10 text-center">
-        <p class="font-mono text-xs uppercase tracking-wider text-muted mb-2">Ничего не найдено</p>
-        <p class="text-base font-semibold text-ink">По запросу нет подходящих видеоуроков</p>
-        <p class="mt-1 text-sm text-muted">Попробуйте другое ключевое слово или переключитесь на вкладку «Все уроки».</p>
-        <button
-          type="button"
-          id="resetFilterBtn"
-          class="mt-5 inline-flex items-center px-4 py-2 rounded-xl border border-line bg-paper text-sm font-semibold text-ink hover:border-forest hover:text-forest transition-colors"
-        >
-          Показать все уроки
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== РАЗДЕЛ 2: ТЕКСТОВЫЕ СТАТЬИ И ШПАРГАЛКИ ==================== -->
-    <section id="articles" class="py-12 sm:py-16 border-b border-line scroll-mt-20">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-forest mb-2">Раздел 02</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">Текстовые статьи и шпаргалки</h2>
-          <p class="mt-1.5 text-sm sm:text-base text-muted">Конспекты, готовые SQL-конструкции и чек-листы для быстрой проверки перед сдачей.</p>
-        </div>
-        <span id="articlesCountBadge" class="self-start sm:self-auto font-mono text-xs text-muted bg-surface border border-line px-3 py-1.5 rounded-lg">
-          3 материала
-        </span>
-      </div>
-
-      <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Генерируется через JS -->
-      </div>
-    </section>
-
-    <!-- ==================== РАЗДЕЛ 3: ПОДСКАЗКИ ДЛЯ СТУДЕНТОВ ==================== -->
-    <section id="tips" class="py-12 sm:py-16 scroll-mt-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-        <!-- Левая колонка: заголовок раздела -->
-        <div class="lg:col-span-4">
-          <div class="lg:sticky lg:top-24">
-            <p class="font-mono text-xs uppercase tracking-widest text-forest mb-2">Раздел 03</p>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">Подсказки для студентов</h2>
-            <p class="mt-2.5 text-sm sm:text-base text-muted leading-relaxed">
-              Справочник частых технических проблем на практике и на экзамене. Нажмите на вопрос, чтобы раскрыть пошаговое решение.
-            </p>
-            <div class="mt-6 p-4 rounded-xl bg-sage/60 border border-forest/15">
-              <p class="font-mono text-[11px] uppercase tracking-wider text-forest font-semibold mb-1">Совет преподавателя</p>
-              <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">
-                Перед тем как менять структуру таблиц или переподключать Entity Framework, всегда сохраняйте рабочий SQL-скрипт создания базы.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Правая колонка: раскрывающийся список подсказок -->
-        <div id="tipsAccordion" class="lg:col-span-8 space-y-3">
-          <!-- Генерируется через JS -->
-        </div>
-      </div>
+      <div id="tabContentArea"></div>
     </section>
 
   </main>
 
-  <!-- ==================== ПОДВАЛ (FOOTER) ==================== -->
   <footer class="mt-8 border-t border-line bg-surface">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <p class="text-xs sm:text-sm text-muted">
-        © <span id="currentYear"></span> Все права защищены.
+        © <span id="currentYear">2026</span> Все права защищены.
       </p>
 
       <a
@@ -401,7 +308,6 @@
     </div>
   </footer>
 
-  <!-- ==================== МОДАЛЬНОЕ ОКНО: ЧТЕНИЕ СТАТЬИ ==================== -->
   <div
     id="articleModal"
     class="hidden fixed inset-0 z-50 bg-ink/45 dark:bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-6"
@@ -410,7 +316,6 @@
     aria-labelledby="articleModalTitle"
   >
     <div class="modal-panel-enter bg-surface border border-line rounded-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
-      <!-- Шапка модального окна -->
       <div class="px-5 sm:px-7 py-4 sm:py-5 border-b border-line flex items-start justify-between gap-4 bg-paper/60">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-1.5">
@@ -431,14 +336,10 @@
         </button>
       </div>
 
-      <!-- Содержимое статьи -->
-      <div id="articleModalBody" class="px-5 sm:px-7 py-6 overflow-y-auto space-y-5 text-sm sm:text-base text-ink/90 leading-relaxed">
-        <!-- Заполняется через JS -->
-      </div>
+      <div id="articleModalBody" class="px-5 sm:px-7 py-6 overflow-y-auto space-y-5 text-sm sm:text-base text-ink/90 leading-relaxed"></div>
     </div>
   </div>
 
-  <!-- ==================== ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) ==================== -->
   <div
     id="toastContainer"
     class="fixed bottom-5 right-5 z-[60] pointer-events-none transition-all duration-300 opacity-0 translate-y-3"
@@ -451,30 +352,14 @@
     </div>
   </div>
 
-  <!-- ==================== ЛОГИКА И ДАННЫЕ ПОРТАЛА ==================== -->
   <script>
-    /* =========================================================================
-       БЛОК ДАННЫХ ДЛЯ ПРЕПОДАВАТЕЛЯ
-       Чтобы добавить новый урок, статью или подсказку, достаточно дополнить
-       соответствующий массив (LESSONS, ARTICLES или TIPS).
-       ========================================================================= */
-
-    /**
-     * СПИСОК ВИДЕОУРОКОВ (LESSONS)
-     * Поля:
-     * - id: уникальный идентификатор (нужен для сохранения прогресса студента)
-     * - category: 'БД' | 'Демка 2024' | 'Демка 2026' (можно добавлять и новые)
-     * - code: короткий шифр урока, например 'БД · 01' или '2026 · 00'
-     * - title: полное название видеоурока
-     * - youtube: полная ссылка на YouTube (превью подгружается автоматически)
-     * - vk: полная ссылка на VK Видео
-     */
     const LESSONS = [
-      // --- Тема: БД ---
       {
         id: 'db-01',
         category: 'БД',
         code: 'БД · 01',
+        num: '01',
+        tag: 'DDL · CREATE TABLE',
         title: 'Урок 1 - Создание базы данных, типы данных и таблицы',
         youtube: 'https://youtu.be/pNLmpmdFXbY',
         vk: 'https://vkvideo.ru/video-114116191_456239027?list=ln-D3QglIshoZ7bP8LKwu',
@@ -483,6 +368,8 @@
         id: 'db-02',
         category: 'БД',
         code: 'БД · 02',
+        num: '02',
+        tag: 'DML · FOREIGN KEY',
         title: 'Урок 2 - SELECT, WHERE, UPDATE, DELETE, ALTER TABLE, FOREIGN KEY и INNER JOIN',
         youtube: 'https://youtu.be/5OIY74wUKY8',
         vk: 'https://vkvideo.ru/video-114116191_456239028?list=ln-iZESxMaLieFUCFzJat',
@@ -491,6 +378,8 @@
         id: 'db-03',
         category: 'БД',
         code: 'БД · 03',
+        num: '03',
+        tag: 'JOIN · GROUP BY',
         title: 'Урок 3 - Виды JOIN, Group By, Having, и агрегатные функции',
         youtube: 'https://youtu.be/zITIVDdXcYA',
         vk: 'https://vkvideo.ru/video-114116191_456239029?list=ln-ZRf8puALHZqePnetZ0',
@@ -499,6 +388,8 @@
         id: 'db-04',
         category: 'БД',
         code: 'БД · 04',
+        num: '04',
+        tag: 'FUNCTIONS · DATES',
         title: 'Урок 4 - Concat, Round, Between, работа с данными и датами',
         youtube: 'https://youtu.be/x69rjh2l3xU',
         vk: 'https://vkvideo.ru/video-114116191_456239030?list=ln-0KCdw4zfl6VxTdx509',
@@ -507,16 +398,28 @@
         id: 'db-05',
         category: 'БД',
         code: 'БД · 05',
+        num: '05',
+        tag: 'CTE · IF / ELSE',
         title: 'Урок 5 - Временные таблицы, CTE (WITH) и ветвления IF / ELSE',
         youtube: 'https://youtu.be/NIEGKHxDQyI',
         vk: 'https://vkvideo.ru/video-114116191_456239031?list=ln-rKoiF5jQrHN6BZBXE1',
       },
-
-      // --- Тема: Демка 2024 ---
+      {
+        id: 'db-06',
+        category: 'БД',
+        code: 'БД · 06',
+        num: '06',
+        tag: 'PROCEDURES · TRIGGERS',
+        title: 'Урок 6 - Хранимые процедуры и триггеры',
+        youtube: 'https://youtu.be/xtuGAz6iA9o',
+        vk: 'https://vkvideo.ru/video-114116191_456239032?list=ln-AzzZ7teRSpr52Ref6q',
+      },
       {
         id: 'demo2024-01',
         category: 'Демка 2024',
         code: '2024 · 01',
+        num: '01',
+        tag: 'IMPORT · EF6 / CORE',
         title: 'Урок 1 - Импортирование данных в бд и подключение entity framework',
         youtube: 'https://youtu.be/8orWiTpKhS8',
         vk: 'https://vkvideo.ru/video-114116191_456239018?list=ln-x2fZD60Dl7guktC9QK',
@@ -525,6 +428,8 @@
         id: 'demo2024-02',
         category: 'Демка 2024',
         code: '2024 · 02',
+        num: '02',
+        tag: 'AUTH · REGISTRATION',
         title: 'Урок 2 - Окно авторизации и регистрации',
         youtube: 'https://youtu.be/iCn8pqHA4nw',
         vk: 'https://vkvideo.ru/video-114116191_456239019?list=ln-2dbT3vXUTLBrB4TYiv',
@@ -533,6 +438,8 @@
         id: 'demo2024-03',
         category: 'Демка 2024',
         code: '2024 · 03',
+        num: '03',
+        tag: 'CATALOG · GUEST MODE',
         title: 'Урок 3 - Просмотр товаров и гостевой режим',
         youtube: 'https://youtu.be/s86QSmiGZjw',
         vk: 'https://vkvideo.ru/video-114116191_456239020?list=ln-d2ZT2eYJtBctxwPBFl',
@@ -541,6 +448,8 @@
         id: 'demo2024-04',
         category: 'Демка 2024',
         code: '2024 · 04',
+        num: '04',
+        tag: 'CAPTCHA · SEARCH',
         title: 'Урок 4 - Создание CAPTCHA и реализация поиска по товарам',
         youtube: 'https://youtu.be/xpqdIcFcWWs',
         vk: 'https://vkvideo.ru/video-114116191_456239021?list=ln-BLk0XEhmZxp2NymGaL',
@@ -549,16 +458,18 @@
         id: 'demo2024-05',
         category: 'Демка 2024',
         code: '2024 · 05',
+        num: '05',
+        tag: 'ADMIN · CRUD',
         title: 'Урок 5 - Окно менеджера и администратора, реализация добавления, удаления и изменения товаров',
         youtube: 'https://youtu.be/pdmqGGTUEN4',
         vk: 'https://vkvideo.ru/video-114116191_456239022?list=ln-Aik93PkU2H6eiDfdlk',
       },
-
-      // --- Тема: Демка 2026 ---
       {
         id: 'demo2026-00',
         category: 'Демка 2026',
         code: '2026 · 00',
+        num: '00',
+        tag: 'SSMS · SQL SERVER',
         title: 'Урок 0 - Установка и настройка SSMS и SQL Server',
         youtube: 'https://youtu.be/56YWuKqDTRA',
         vk: 'https://vkvideo.ru/video-114116191_456239023?list=ln-7xM6ihQfHZNPzsaSzX',
@@ -567,6 +478,8 @@
         id: 'demo2026-01',
         category: 'Демка 2026',
         code: '2026 · 01',
+        num: '01',
+        tag: 'OPENJSON · IMPORT',
         title: 'Урок 1 - Быстрый импорт JSON файла в БД',
         youtube: 'https://youtu.be/4gLs__OyyYA',
         vk: 'https://vkvideo.ru/video-114116191_456239024?list=ln-QEcDRBYZF3lJPmiZIs',
@@ -575,6 +488,8 @@
         id: 'demo2026-02',
         category: 'Демка 2026',
         code: '2026 · 02',
+        num: '02',
+        tag: 'SQL · ENTITY FRAMEWORK',
         title: 'Урок 2 - Импорт данных в SQL и EntityFramework',
         youtube: 'https://youtu.be/49Dh0588img',
         vk: 'https://vkvideo.ru/video-114116191_456239025?list=ln-OvEv4V9yAxALx5dIg3',
@@ -583,20 +498,14 @@
         id: 'demo2026-03',
         category: 'Демка 2026',
         code: '2026 · 03',
+        num: '03',
+        tag: 'LOGIN · ROLES',
         title: 'Урок 3 - Создание окна входа и проверка пользователей',
         youtube: 'https://youtu.be/Ii6EnBHxb0o',
         vk: 'https://vkvideo.ru/video-114116191_456239026?list=ln-6CZbbefDEtKWXL35ce',
       },
     ];
 
-    /**
-     * СПИСОК ТЕКСТОВЫХ СТАТЕЙ И ШПАРГАЛОК (ARTICLES)
-     * Каждый блок в `blocks` может быть:
-     * - { type: 'heading', text: 'Подзаголовок' }
-     * - { type: 'paragraph', text: 'Текст абзаца' }
-     * - { type: 'list', items: ['Пункт 1', 'Пункт 2'] }
-     * - { type: 'code', lang: 'SQL' | 'C#', code: 'текст кода' }
-     */
     const ARTICLES = [
       {
         id: 'sql-cheatsheet',
@@ -616,16 +525,7 @@
           {
             type: 'code',
             lang: 'SQL',
-            code: `-- Вывести товары вместе с названием их категории
-SELECT
-    p.ProductID,
-    p.Title AS ProductName,
-    c.CategoryName,
-    p.Price
-FROM Products p
-INNER JOIN Categories c ON p.CategoryID = c.CategoryID
-WHERE p.Price >= 500
-ORDER BY p.Price DESC;`,
+            code: 'SELECT\n    p.ProductID,\n    p.Title AS ProductName,\n    c.CategoryName,\n    p.Price\nFROM Products p\nINNER JOIN Categories c ON p.CategoryID = c.CategoryID\nWHERE p.Price >= 500\nORDER BY p.Price DESC;',
           },
           {
             type: 'heading',
@@ -634,15 +534,7 @@ ORDER BY p.Price DESC;`,
           {
             type: 'code',
             lang: 'SQL',
-            code: `-- Категории, в которых больше 3 товаров и средняя цена выше 1000
-SELECT
-    c.CategoryName,
-    COUNT(p.ProductID) AS TotalItems,
-    ROUND(AVG(p.Price), 2) AS AvgPrice
-FROM Categories c
-LEFT JOIN Products p ON c.CategoryID = p.CategoryID
-GROUP BY c.CategoryName
-HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
+            code: 'SELECT\n    c.CategoryName,\n    COUNT(p.ProductID) AS TotalItems,\n    ROUND(AVG(p.Price), 2) AS AvgPrice\nFROM Categories c\nLEFT JOIN Products p ON c.CategoryID = p.CategoryID\nGROUP BY c.CategoryName\nHAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;',
           },
           {
             type: 'list',
@@ -685,26 +577,36 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
           {
             type: 'code',
             lang: 'C#',
-            code: `using (var db = new DemoDbContext())
-{
-    string login = LoginTextBox.Text.Trim();
-    string password = PasswordBox.Password;
-
-    var user = db.Users
-        .Include(u => u.Role)
-        .FirstOrDefault(u => u.Login == login && u.Password == password);
-
-    if (user == null)
-    {
-        MessageBox.Show("Неверный логин или пароль.", "Ошибка входа");
-        return;
-    }
-
-    // Переход в главное окно с передачей текущего пользователя
-    var mainWindow = new MainWindow(user);
-    mainWindow.Show();
-    this.Close();
-}`,
+            code: 'using (var db = new DemoDbContext())\n{\n    string login = LoginTextBox.Text.Trim();\n    string password = PasswordBox.Password;\n\n    var user = db.Users\n        .Include(u => u.Role)\n        .FirstOrDefault(u => u.Login == login && u.Password == password);\n\n    if (user == null)\n    {\n        MessageBox.Show("Неверный логин или пароль.", "Ошибка входа");\n        return;\n    }\n\n    var mainWindow = new MainWindow(user);\n    mainWindow.Show();\n    this.Close();\n}',
+          },
+        ],
+      },
+      {
+        id: 'json-import-guide',
+        category: 'SQL Server · JSON',
+        readTime: '3 мин чтения',
+        title: 'Быстрый импорт JSON через OPENROWSET и OPENJSON',
+        summary: 'Готовый шаблон T-SQL для загрузки массива объектов из JSON-файла в таблицу SQL Server.',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'В заданиях демонстрационного экзамена 2026 исходные данные часто предоставляются в формате JSON. Вместо ручного парсинга удобнее загрузить файл напрямую средствами T-SQL через функцию OPENJSON.',
+          },
+          {
+            type: 'heading',
+            text: 'Шаблон чтения JSON-файла с поддержкой кириллицы',
+          },
+          {
+            type: 'code',
+            lang: 'SQL',
+            code: 'DECLARE @json NVARCHAR(MAX);\n\nSELECT @json = BulkColumn\nFROM OPENROWSET(BULK \'C:\\ExamData\\products.json\', SINGLE_CLOB) AS j;\n\nINSERT INTO Products (Article, Title, Price, Stock)\nSELECT\n    Article,\n    Title,\n    Price,\n    Stock\nFROM OPENJSON(@json)\nWITH (\n    Article NVARCHAR(50) \'$.article\',\n    Title NVARCHAR(200) \'$.title\',\n    Price DECIMAL(10, 2) \'$.price\',\n    Stock INT \'$.stock\'\n);',
+          },
+          {
+            type: 'list',
+            items: [
+              'Файл JSON должен быть сохранён в кодировке UTF-8 (при необходимости пересохраните через Блокнот или VS Code).',
+              'Убедитесь, что у службы SQL Server есть права на чтение папки, в которой лежит файл.',
+            ],
           },
         ],
       },
@@ -733,23 +635,10 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
               '10% времени — Резерв на финальное тестирование всех сценариев, проверку требований к стилю и резервное копирование скрипта БД.',
             ],
           },
-          {
-            type: 'paragraph',
-            text: 'Если вы столкнулись со сложной второстепенной функцией (например, нестандартной CAPTCHA), не тратьте на неё больше 20 минут подряд — сначала закройте обязательный функционал с максимальным весом в критериях оценки.',
-          },
         ],
       },
     ];
 
-    /**
-     * СПИСОК ПОДСКАЗОК ДЛЯ СТУДЕНТОВ (TIPS)
-     * Поля:
-     * - id: уникальный идентификатор
-     * - tag: короткая тема ('SQL Server', 'Импорт', 'EF / C#' и т.д.)
-     * - question: формулировка частой проблемы
-     * - answer: понятное решение
-     * - code: (опционально) короткая команда или пример кода
-     */
     const TIPS = [
       {
         id: 'tip-sql-connect',
@@ -788,21 +677,16 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
       },
     ];
 
-    /* =========================================================================
-       ЛОГИКА ПРИЛОЖЕНИЯ (НЕ ТРЕБУЕТ РЕДАКТИРОВАНИЯ ПРИ ДОБАВЛЕНИИ МАТЕРИАЛОВ)
-       ========================================================================= */
-
     const STORAGE_KEY = 'teacher_portal_completed_lessons_v1';
     const THEME_STORAGE_KEY = 'teacher_portal_theme_v1';
 
     const state = {
-      activeTab: 'Все уроки',
+      activeTab: 'Все материалы',
       searchQuery: '',
       completedIds: loadCompletedLessons(),
-      openTipId: TIPS[0]?.id || null,
+      openTipId: TIPS[0] ? TIPS[0].id : null,
     };
 
-    // --- Управление светлой и тёмной темой ---
     function isDarkThemeActive() {
       return document.documentElement.classList.contains('dark');
     }
@@ -825,13 +709,10 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
       document.documentElement.classList.toggle('dark', nextDark);
       try {
         localStorage.setItem(THEME_STORAGE_KEY, nextDark ? 'dark' : 'light');
-      } catch (err) {
-        // Игнорируем ограничения приватного режима браузера
-      }
+      } catch (err) {}
       updateThemeToggleUI();
     }
 
-    // --- Безопасная работа с localStorage ---
     function loadCompletedLessons() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -846,20 +727,11 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
     function saveCompletedLessons() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.completedIds)));
-      } catch (err) {
-        // Игнорируем ограничения приватного режима браузера
-      }
-    }
-
-    // --- Вспомогательные функции ---
-    function extractYoutubeId(url) {
-      if (!url || typeof url !== 'string') return '';
-      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
-      return match ? match[1] : '';
+      } catch (err) {}
     }
 
     function escapeHtml(str) {
-      return String(str ?? '')
+      return String(str == null ? '' : str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -867,8 +739,8 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
         .replace(/'/g, '&#39;');
     }
 
-    // Копирование текста через document.execCommand('copy') для полной совместимости с iframe и GitHub Pages
-    function copyTextToClipboard(text, successMsg = 'Скопировано в буфер обмена') {
+    function copyTextToClipboard(text, successMsg) {
+      const msg = successMsg || 'Скопировано в буфер обмена';
       try {
         const textarea = document.createElement('textarea');
         textarea.value = text;
@@ -882,7 +754,7 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
         const ok = document.execCommand('copy');
         document.body.removeChild(textarea);
         if (ok) {
-          showToast(successMsg);
+          showToast(msg);
         } else {
           showToast('Не удалось скопировать автоматически — выделите код вручную');
         }
@@ -900,22 +772,23 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
       container.classList.remove('opacity-0', 'translate-y-3');
       container.classList.add('opacity-100', 'translate-y-0');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
+      toastTimer = setTimeout(function () {
         container.classList.remove('opacity-100', 'translate-y-0');
         container.classList.add('opacity-0', 'translate-y-3');
       }, 2600);
     }
 
-    // --- Обновление панели прогресса ---
     function updateProgressUI() {
       const total = LESSONS.length;
-      const validCompleted = LESSONS.filter((l) => state.completedIds.has(l.id)).length;
+      const validCompleted = LESSONS.filter(function (l) {
+        return state.completedIds.has(l.id);
+      }).length;
       const percent = total > 0 ? Math.round((validCompleted / total) * 100) : 0;
 
       document.getElementById('progressCount').textContent = String(validCompleted);
       document.getElementById('progressTotal').textContent = String(total);
-      document.getElementById('progressPercent').textContent = `${percent}%`;
-      document.getElementById('progressBar').style.width = `${percent}%`;
+      document.getElementById('progressPercent').textContent = percent + '%';
+      document.getElementById('progressBar').style.width = percent + '%';
 
       const resetBtn = document.getElementById('resetProgressBtn');
       if (validCompleted > 0) {
@@ -925,27 +798,100 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
       }
     }
 
-    // --- Рендер вкладок тем видеоуроков ---
-    function getCategories() {
-      const unique = [];
-      LESSONS.forEach((lesson) => {
-        if (!unique.includes(lesson.category)) {
-          unique.push(lesson.category);
+    function buildLessonCover(lesson) {
+      if (lesson.thumb) {
+        return '<img src="' + escapeHtml(lesson.thumb) + '" alt="' + escapeHtml(lesson.title) + '" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />';
+      }
+
+      const num = escapeHtml(lesson.num || '01');
+      const cat = escapeHtml(lesson.category);
+      const tag = escapeHtml(lesson.tag || '');
+
+      let diagram = '';
+      if (lesson.category === 'БД') {
+        diagram =
+          '<g transform="translate(215, 36)" stroke="currentColor" stroke-width="1.35" fill="none">' +
+            '<rect x="0" y="0" width="66" height="44" rx="5" class="text-forest/45" />' +
+            '<line x1="0" y1="13" x2="66" y2="13" class="text-forest/45" />' +
+            '<line x1="10" y1="22" x2="46" y2="22" class="text-forest/30" />' +
+            '<line x1="10" y1="31" x2="54" y2="31" class="text-forest/30" />' +
+            '<rect x="76" y="64" width="68" height="44" rx="5" class="text-forest/45" />' +
+            '<line x1="76" y1="77" x2="144" y2="77" class="text-forest/45" />' +
+            '<line x1="86" y1="86" x2="128" y2="86" class="text-forest/30" />' +
+            '<line x1="86" y1="95" x2="134" y2="95" class="text-forest/30" />' +
+            '<path d="M66 24 H88 V64" class="text-forest/55" />' +
+            '<circle cx="66" cy="24" r="2.5" class="fill-forest text-forest" />' +
+            '<circle cx="88" cy="64" r="2.5" class="fill-forest text-forest" />' +
+          '</g>';
+      } else if (lesson.category === 'Демка 2024') {
+        diagram =
+          '<g transform="translate(218, 34)" stroke="currentColor" stroke-width="1.35" fill="none">' +
+            '<rect x="0" y="0" width="136" height="92" rx="7" class="text-forest/40" />' +
+            '<line x1="0" y1="18" x2="136" y2="18" class="text-forest/35" />' +
+            '<circle cx="11" cy="9" r="2.2" class="fill-forest/60 text-forest/60" />' +
+            '<circle cx="19" cy="9" r="2.2" class="fill-forest/40 text-forest/40" />' +
+            '<rect x="12" y="29" width="46" height="50" rx="4" class="text-forest/30" />' +
+            '<rect x="66" y="29" width="58" height="21" rx="4" class="text-forest/45" />' +
+            '<rect x="66" y="58" width="58" height="21" rx="4" class="text-forest/30" />' +
+          '</g>';
+      } else {
+        diagram =
+          '<g transform="translate(216, 36)" stroke="currentColor" stroke-width="1.35" fill="none">' +
+            '<rect x="0" y="10" width="42" height="32" rx="5" class="text-forest/45" />' +
+            '<rect x="0" y="54" width="42" height="32" rx="5" class="text-forest/35" />' +
+            '<rect x="64" y="30" width="76" height="38" rx="6" class="text-forest/55" />' +
+            '<line x1="76" y1="45" x2="124" y2="45" class="text-forest/40" />' +
+            '<line x1="76" y1="54" x2="112" y2="54" class="text-forest/30" />' +
+            '<path d="M42 26 H53 V44 H64" class="text-forest/50" />' +
+            '<path d="M42 70 H53 V54 H64" class="text-forest/40" />' +
+            '<circle cx="64" cy="49" r="2.5" class="fill-forest text-forest" />' +
+          '</g>';
+      }
+
+      return (
+        '<svg viewBox="0 0 380 214" class="w-full h-full block bg-sage/55 text-ink transition-transform duration-500 ease-out group-hover:scale-[1.02]" aria-hidden="true">' +
+          '<defs>' +
+            '<pattern id="grid-' + escapeHtml(lesson.id) + '" width="20" height="20" patternUnits="userSpaceOnUse">' +
+              '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-width="0.6" class="text-forest/10" />' +
+            '</pattern>' +
+          '</defs>' +
+          '<rect width="380" height="214" fill="url(#grid-' + escapeHtml(lesson.id) + ')" />' +
+          diagram +
+          '<text x="22" y="128" font-family="IBM Plex Mono, monospace" font-size="54" font-weight="600" letter-spacing="-2" class="fill-forest/20">' + num + '</text>' +
+          '<line x1="22" y1="146" x2="358" y2="146" stroke="currentColor" stroke-width="1" class="text-forest/20" />' +
+          '<text x="22" y="169" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" letter-spacing="0.8" class="fill-forest">' + cat.toUpperCase() + '</text>' +
+          '<text x="22" y="187" font-family="IBM Plex Mono, monospace" font-size="10.5" class="fill-muted">' + tag + '</text>' +
+        '</svg>'
+      );
+    }
+
+    function getAllTabs() {
+      const lessonCategories = [];
+      LESSONS.forEach(function (lesson) {
+        if (lessonCategories.indexOf(lesson.category) === -1) {
+          lessonCategories.push(lesson.category);
         }
       });
-      return ['Все уроки', ...unique];
+      return ['Все материалы'].concat(lessonCategories, ['Статьи и шпаргалки', 'Подсказки студентам']);
+    }
+
+    function getTabCount(tabName) {
+      if (tabName === 'Все материалы') return LESSONS.length;
+      if (tabName === 'Статьи и шпаргалки') return ARTICLES.length;
+      if (tabName === 'Подсказки студентам') return TIPS.length;
+      return LESSONS.filter(function (l) {
+        return l.category === tabName;
+      }).length;
     }
 
     function renderTabs() {
-      const container = document.getElementById('lessonTabs');
-      const categories = getCategories();
+      const container = document.getElementById('mainTabs');
+      const tabs = getAllTabs();
 
-      container.innerHTML = categories
-        .map((cat) => {
-          const count = cat === 'Все уроки'
-            ? LESSONS.length
-            : LESSONS.filter((l) => l.category === cat).length;
-          const isActive = state.activeTab === cat;
+      container.innerHTML = tabs
+        .map(function (tabName) {
+          const count = getTabCount(tabName);
+          const isActive = state.activeTab === tabName;
 
           const activeClasses = isActive
             ? 'bg-forest-solid text-white border-forest-solid'
@@ -955,167 +901,227 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
             ? 'bg-white/20 text-white'
             : 'bg-paper text-muted';
 
-          return `
-            <button
-              type="button"
-              role="tab"
-              aria-selected="${isActive}"
-              data-tab="${escapeHtml(cat)}"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-semibold transition-all duration-200 ${activeClasses}"
-            >
-              <span>${escapeHtml(cat)}</span>
-              <span class="font-mono text-xs px-1.5 py-0.5 rounded-md ${badgeClasses}">${count}</span>
-            </button>
-          `;
+          return (
+            '<button type="button" role="tab" aria-selected="' + isActive + '" data-tab="' + escapeHtml(tabName) + '" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-semibold transition-all duration-200 ' + activeClasses + '">' +
+              '<span>' + escapeHtml(tabName) + '</span>' +
+              '<span class="font-mono text-xs px-1.5 py-0.5 rounded-md ' + badgeClasses + '">' + count + '</span>' +
+            '</button>'
+          );
         })
         .join('');
 
-      container.querySelectorAll('button[data-tab]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+      container.querySelectorAll('button[data-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
           state.activeTab = btn.getAttribute('data-tab');
           renderTabs();
-          renderLessons();
+          renderActiveContent();
         });
       });
     }
 
-    // --- Рендер карточек видеоуроков ---
-    function renderLessons() {
-      const grid = document.getElementById('lessonsGrid');
-      const emptyState = document.getElementById('lessonsEmptyState');
+    function renderActiveContent() {
+      const area = document.getElementById('tabContentArea');
+      const heading = document.getElementById('sectionHeading');
+      const subtitle = document.getElementById('sectionSubtitle');
       const query = state.searchQuery.trim().toLowerCase();
 
-      const filtered = LESSONS.filter((lesson) => {
-        const matchesTab = state.activeTab === 'Все уроки' || lesson.category === state.activeTab;
-        const matchesSearch =
-          !query ||
-          lesson.title.toLowerCase().includes(query) ||
-          lesson.category.toLowerCase().includes(query) ||
-          lesson.code.toLowerCase().includes(query);
-        return matchesTab && matchesSearch;
-      });
+      if (state.activeTab === 'Статьи и шпаргалки') {
+        heading.textContent = 'Статьи и шпаргалки';
+        subtitle.textContent = 'Конспекты, готовые SQL-конструкции и чек-листы для проверки проекта.';
 
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
+        const filteredArticles = ARTICLES.filter(function (article) {
+          if (!query) return true;
+          return (
+            article.title.toLowerCase().indexOf(query) !== -1 ||
+            article.summary.toLowerCase().indexOf(query) !== -1 ||
+            article.category.toLowerCase().indexOf(query) !== -1
+          );
+        });
+
+        if (filteredArticles.length === 0) {
+          area.innerHTML = renderEmptySearchHtml('По вашему запросу статей не найдено.');
+          bindResetFilterButton();
+          return;
+        }
+
+        area.innerHTML =
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-6">' +
+          filteredArticles
+            .map(function (article, index) {
+              const delayMs = Math.min(index * 45, 300);
+              return (
+                '<article data-article-id="' + escapeHtml(article.id) + '" tabindex="0" role="button" style="animation-delay: ' + delayMs + 'ms" class="card-enter group cursor-pointer flex flex-col bg-surface border border-line rounded-2xl p-6 transition-all duration-200 hover:border-forest/50 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-forest/40">' +
+                  '<div class="flex items-center justify-between gap-2 mb-4">' +
+                    '<span class="px-2.5 py-0.5 rounded-md bg-sage text-forest font-mono text-[11px] font-medium">' + escapeHtml(article.category) + '</span>' +
+                    '<span class="font-mono text-[11px] text-muted">' + escapeHtml(article.readTime) + '</span>' +
+                  '</div>' +
+                  '<h3 class="text-lg font-bold text-ink leading-snug group-hover:text-forest transition-colors">' + escapeHtml(article.title) + '</h3>' +
+                  '<p class="mt-2.5 text-sm text-muted leading-relaxed flex-1">' + escapeHtml(article.summary) + '</p>' +
+                  '<div class="mt-5 pt-4 border-t border-line/80 flex items-center justify-between text-xs font-semibold text-forest">' +
+                    '<span>Читать конспект</span>' +
+                    '<span class="font-mono text-muted group-hover:text-forest group-hover:translate-x-0.5 transition-all">0' + (index + 1) + ' →</span>' +
+                  '</div>' +
+                '</article>'
+              );
+            })
+            .join('') +
+          '</div>';
+
+        area.querySelectorAll('[data-article-id]').forEach(function (card) {
+          const openHandler = function () {
+            openArticleModal(card.getAttribute('data-article-id'));
+          };
+          card.addEventListener('click', openHandler);
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openHandler();
+            }
+          });
+        });
         return;
       }
 
-      emptyState.classList.add('hidden');
+      if (state.activeTab === 'Подсказки студентам') {
+        heading.textContent = 'Подсказки для студентов';
+        subtitle.textContent = 'Справочник частых технических проблем на практике и на экзамене.';
 
-      grid.innerHTML = filtered
-        .map((lesson, idx) => {
-          const videoId = extractYoutubeId(lesson.youtube);
-          const thumbUrl = videoId
-            ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
-            : `https://placehold.co/640x360/E6F0EA/1D5B3A?text=${encodeURIComponent(lesson.code)}`;
-          const fallbackUrl = `https://placehold.co/640x360/E6F0EA/1D5B3A?text=${encodeURIComponent(lesson.code)}`;
-          const isCompleted = state.completedIds.has(lesson.id);
-          const delayMs = Math.min(idx * 45, 360);
+        const filteredTips = TIPS.filter(function (tip) {
+          if (!query) return true;
+          return (
+            tip.question.toLowerCase().indexOf(query) !== -1 ||
+            tip.answer.toLowerCase().indexOf(query) !== -1 ||
+            tip.tag.toLowerCase().indexOf(query) !== -1
+          );
+        });
 
-          return `
-            <article
-              style="animation-delay: ${delayMs}ms"
-              class="card-enter group flex flex-col bg-surface border rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5 ${
-                isCompleted ? 'border-progress/50 bg-surface-alt' : 'border-line hover:border-forest/40'
-              }"
-            >
-              <!-- Превью видео -->
-              <div class="relative aspect-video bg-sage/50 overflow-hidden border-b border-line">
-                <img
-                  src="${thumbUrl}"
-                  alt="Превью: ${escapeHtml(lesson.title)}"
-                  loading="lazy"
-                  onerror="this.onerror=null;this.src='${fallbackUrl}';"
-                  class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
-                    isCompleted ? 'opacity-85' : ''
-                  }"
-                />
-                <!-- Верхний бейдж с номером -->
-                <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                  <span class="px-2.5 py-1 rounded-lg bg-[#111512]/85 text-[#EAECE8] font-mono text-[11px] font-medium tracking-tight backdrop-blur-[2px]">
-                    ${escapeHtml(lesson.code)}
-                  </span>
-                </div>
-                ${
-                  isCompleted
-                    ? `<div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-forest-solid text-white font-mono text-[11px] font-medium flex items-center gap-1">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
-                        <span>Пройдено</span>
-                      </div>`
-                    : ''
-                }
-              </div>
+        if (filteredTips.length === 0) {
+          area.innerHTML = renderEmptySearchHtml('По вашему запросу подсказок не найдено.');
+          bindResetFilterButton();
+          return;
+        }
 
-              <!-- Контент карточки -->
-              <div class="p-5 flex-1 flex flex-col">
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <span class="px-2.5 py-0.5 rounded-md bg-sage text-forest font-mono text-[11px] font-medium">
-                    ${escapeHtml(lesson.category)}
-                  </span>
-                </div>
+        area.innerHTML =
+          '<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">' +
+            '<div class="lg:col-span-4">' +
+              '<div class="p-5 rounded-2xl bg-sage/65 border border-forest/15">' +
+                '<p class="font-mono text-[11px] uppercase tracking-wider text-forest font-semibold mb-1.5">Совет преподавателя</p>' +
+                '<p class="text-sm text-ink/90 leading-relaxed">Перед тем как менять структуру таблиц или переподключать Entity Framework, всегда сохраняйте рабочий SQL-скрипт создания базы и резервную копию проекта.</p>' +
+              '</div>' +
+            '</div>' +
+            '<div id="tipsAccordion" class="lg:col-span-8 space-y-3">' +
+              filteredTips
+                .map(function (tip) {
+                  const isOpen = state.openTipId === tip.id || Boolean(query);
+                  return (
+                    '<div class="bg-surface border rounded-2xl transition-colors duration-200 ' + (isOpen ? 'border-forest/45' : 'border-line hover:border-ink/25') + '">' +
+                      '<button type="button" data-tip-toggle="' + escapeHtml(tip.id) + '" aria-expanded="' + isOpen + '" class="w-full text-left px-5 py-4 sm:px-6 sm:py-5 flex items-start justify-between gap-4">' +
+                        '<div class="space-y-1.5">' +
+                          '<span class="inline-block px-2 py-0.5 rounded bg-sage text-forest font-mono text-[11px] font-medium">' + escapeHtml(tip.tag) + '</span>' +
+                          '<h3 class="text-sm sm:text-base font-bold text-ink leading-snug">' + escapeHtml(tip.question) + '</h3>' +
+                        '</div>' +
+                        '<span class="mt-1 w-7 h-7 rounded-lg border border-line bg-paper flex items-center justify-center shrink-0 text-muted transition-transform duration-200 ' + (isOpen ? 'rotate-45 text-forest border-forest/30 bg-sage/50' : '') + '">' +
+                          '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>' +
+                        '</span>' +
+                      '</button>' +
+                      (isOpen
+                        ? '<div class="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-line/70">' +
+                            '<p class="mt-4 text-sm sm:text-[15px] text-muted leading-relaxed">' + escapeHtml(tip.answer) + '</p>' +
+                            (tip.code
+                              ? '<pre class="code-scroll mt-3.5 p-3.5 rounded-xl bg-paper border border-line font-mono text-xs text-ink overflow-x-auto leading-relaxed"><code>' + escapeHtml(tip.code) + '</code></pre>'
+                              : '') +
+                          '</div>'
+                        : '') +
+                    '</div>'
+                  );
+                })
+                .join('') +
+            '</div>' +
+          '</div>';
 
-                <h3 class="text-[15px] sm:text-base font-bold text-ink leading-snug mb-5 flex-1">
-                  ${escapeHtml(lesson.title)}
-                </h3>
+        area.querySelectorAll('button[data-tip-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-tip-toggle');
+            state.openTipId = state.openTipId === id ? null : id;
+            renderActiveContent();
+          });
+        });
+        return;
+      }
 
-                <!-- Кнопки площадок -->
-                <div class="grid grid-cols-2 gap-2.5 pt-4 border-t border-line/80">
-                  <a
-                    href="${escapeHtml(lesson.youtube)}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-line bg-paper text-xs sm:text-sm font-semibold text-ink hover:border-forest hover:bg-sage/70 hover:text-forest transition-colors"
-                  >
-                    <svg class="w-4 h-4 text-[#C62828] dark:text-[#EF5350] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                    </svg>
-                    <span>YouTube</span>
-                  </a>
+      heading.textContent = state.activeTab === 'Все материалы' ? 'Все видеоуроки' : 'Видеоуроки · ' + state.activeTab;
+      subtitle.textContent = 'Каждый урок доступен на YouTube и в VK Видео. Отмечайте пройденные материалы.';
 
-                  <a
-                    href="${escapeHtml(lesson.vk)}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-line bg-paper text-xs sm:text-sm font-semibold text-ink hover:border-forest hover:bg-sage/70 hover:text-forest transition-colors"
-                  >
-                    <svg class="w-4 h-4 text-[#0077FF] dark:text-[#4C9AFF] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.812 13.702h-1.456c-.55 0-.718-.44-.170-1.158l.001-.001c-.568-.808-1.164-1.364-1.694-1.364-.318 0-.41.092-.41.542v1.25c0 .442-.14.731-.984.731-1.452 0-3.063-.883-4.196-2.523-1.703-2.404-2.167-4.205-2.167-4.576 0-.221.084-.425.498-.425h1.456c.372 0 .513.168.656.564.725 2.095 1.943 3.927 2.444 3.927.188 0 .274-.086.274-.558V9.94c-.058-1.012-.594-1.098-.594-1.459 0-.176.144-.353.376-.353h2.288c.316 0 .429.168.429.537v2.927c0 .316.14.429.231.429.188 0 .344-.113.688-.457 1.061-1.191 1.819-3.028 1.819-3.028.101-.213.274-.425.646-.425h1.456c.438 0 .533.225.438.537-.182.848-1.959 3.356-1.959 3.356-.156.253-.214.365 0 .647.156.214.668.653 1.012 1.051.63.713 1.114 1.312 1.245 1.727.125.412-.087.624-.499.624z"/>
-                    </svg>
-                    <span>VK Видео</span>
-                  </a>
-                </div>
+      const filteredLessons = LESSONS.filter(function (lesson) {
+        const matchesTab = state.activeTab === 'Все материалы' || lesson.category === state.activeTab;
+        const matchesSearch =
+          !query ||
+          lesson.title.toLowerCase().indexOf(query) !== -1 ||
+          lesson.category.toLowerCase().indexOf(query) !== -1 ||
+          lesson.code.toLowerCase().indexOf(query) !== -1 ||
+          (lesson.tag && lesson.tag.toLowerCase().indexOf(query) !== -1);
+        return matchesTab && matchesSearch;
+      });
 
-                <!-- Переключатель «Пройдено» -->
-                <button
-                  type="button"
-                  data-toggle-complete="${escapeHtml(lesson.id)}"
-                  aria-pressed="${isCompleted}"
-                  class="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium transition-colors ${
-                    isCompleted
-                      ? 'bg-sage text-forest hover:bg-sage/80'
-                      : 'bg-transparent text-muted hover:text-ink hover:bg-paper'
-                  }"
-                >
-                  <span class="w-4 h-4 rounded border flex items-center justify-center transition-colors ${
-                    isCompleted ? 'bg-forest-solid border-forest-solid text-white' : 'border-muted/50 bg-surface'
-                  }">
-                    ${
-                      isCompleted
+      if (filteredLessons.length === 0) {
+        area.innerHTML = renderEmptySearchHtml('По вашему запросу видеоуроков не найдено.');
+        bindResetFilterButton();
+        return;
+      }
+
+      area.innerHTML =
+        '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">' +
+        filteredLessons
+          .map(function (lesson, idx) {
+            const isCompleted = state.completedIds.has(lesson.id);
+            const delayMs = Math.min(idx * 40, 360);
+
+            return (
+              '<article style="animation-delay: ' + delayMs + 'ms" class="card-enter group flex flex-col bg-surface border rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5 ' + (isCompleted ? 'border-progress/50 bg-surface-alt' : 'border-line hover:border-forest/40') + '">' +
+                '<div class="relative aspect-video overflow-hidden border-b border-line">' +
+                  buildLessonCover(lesson) +
+                  '<div class="absolute top-3 left-3 flex items-center gap-1.5">' +
+                    '<span class="px-2.5 py-1 rounded-lg bg-[#111512]/85 text-[#EAECE8] font-mono text-[11px] font-medium tracking-tight">' + escapeHtml(lesson.code) + '</span>' +
+                  '</div>' +
+                  (isCompleted
+                    ? '<div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-forest-solid text-white font-mono text-[11px] font-medium flex items-center gap-1">' +
+                        '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>' +
+                        '<span>Пройдено</span>' +
+                      '</div>'
+                    : '') +
+                '</div>' +
+                '<div class="p-5 flex-1 flex flex-col">' +
+                  '<div class="flex items-center justify-between gap-2 mb-2.5">' +
+                    '<span class="px-2.5 py-0.5 rounded-md bg-sage text-forest font-mono text-[11px] font-medium">' + escapeHtml(lesson.category) + '</span>' +
+                  '</div>' +
+                  '<h3 class="text-[15px] sm:text-base font-bold text-ink leading-snug mb-5 flex-1">' + escapeHtml(lesson.title) + '</h3>' +
+                  '<div class="grid grid-cols-2 gap-2.5 pt-4 border-t border-line/80">' +
+                    '<a href="' + escapeHtml(lesson.youtube) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-line bg-paper text-xs sm:text-sm font-semibold text-ink hover:border-forest hover:bg-sage/70 hover:text-forest transition-colors">' +
+                      '<svg class="w-4 h-4 text-[#C62828] dark:text-[#EF5350] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>' +
+                      '<span>YouTube</span>' +
+                    '</a>' +
+                    '<a href="' + escapeHtml(lesson.vk) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-line bg-paper text-xs sm:text-sm font-semibold text-ink hover:border-forest hover:bg-sage/70 hover:text-forest transition-colors">' +
+                      '<svg class="w-4 h-4 text-[#0077FF] dark:text-[#4C9AFF] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.812 13.702h-1.456c-.55 0-.718-.44-.170-1.158l.001-.001c-.568-.808-1.164-1.364-1.694-1.364-.318 0-.41.092-.41.542v1.25c0 .442-.14.731-.984.731-1.452 0-3.063-.883-4.196-2.523-1.703-2.404-2.167-4.205-2.167-4.576 0-.221.084-.425.498-.425h1.456c.372 0 .513.168.656.564.725 2.095 1.943 3.927 2.444 3.927.188 0 .274-.086.274-.558V9.94c-.058-1.012-.594-1.098-.594-1.459 0-.176.144-.353.376-.353h2.288c.316 0 .429.168.429.537v2.927c0 .316.14.429.231.429.188 0 .344-.113.688-.457 1.061-1.191 1.819-3.028 1.819-3.028.101-.213.274-.425.646-.425h1.456c.438 0 .533.225.438.537-.182.848-1.959 3.356-1.959 3.356-.156.253-.214.365 0 .647.156.214.668.653 1.012 1.051.63.713 1.114 1.312 1.245 1.727.125.412-.087.624-.499.624z"/></svg>' +
+                      '<span>VK Видео</span>' +
+                    '</a>' +
+                  '</div>' +
+                  '<button type="button" data-toggle-complete="' + escapeHtml(lesson.id) + '" aria-pressed="' + isCompleted + '" class="mt-3 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium transition-colors ' + (isCompleted ? 'bg-sage text-forest hover:bg-sage/80' : 'bg-transparent text-muted hover:text-ink hover:bg-paper') + '">' +
+                    '<span class="w-4 h-4 rounded border flex items-center justify-center transition-colors ' + (isCompleted ? 'bg-forest-solid border-forest-solid text-white' : 'border-muted/50 bg-surface') + '">' +
+                      (isCompleted
                         ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>'
-                        : ''
-                    }
-                  </span>
-                  <span>${isCompleted ? 'Урок пройден' : 'Отметить как пройденный'}</span>
-                </button>
-              </div>
-            </article>
-          `;
-        })
-        .join('');
+                        : '') +
+                    '</span>' +
+                    '<span>' + (isCompleted ? 'Урок пройден' : 'Отметить как пройденный') + '</span>' +
+                  '</button>' +
+                '</div>' +
+              '</article>'
+            );
+          })
+          .join('') +
+        '</div>';
 
-      grid.querySelectorAll('button[data-toggle-complete]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+      area.querySelectorAll('button[data-toggle-complete]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
           const id = btn.getAttribute('data-toggle-complete');
           if (state.completedIds.has(id)) {
             state.completedIds.delete(id);
@@ -1124,68 +1130,41 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
           }
           saveCompletedLessons();
           updateProgressUI();
-          renderLessons();
+          renderActiveContent();
         });
       });
     }
 
-    // --- Рендер статей ---
-    function renderArticles() {
-      const grid = document.getElementById('articlesGrid');
-      const countBadge = document.getElementById('articlesCountBadge');
-      const count = ARTICLES.length;
-      const word = count === 1 ? 'материал' : count >= 2 && count <= 4 ? 'материала' : 'материалов';
-      countBadge.textContent = `${count} ${word}`;
+    function renderEmptySearchHtml(text) {
+      return (
+        '<div class="bg-surface border border-line rounded-2xl p-10 text-center">' +
+          '<p class="font-mono text-xs uppercase tracking-wider text-muted mb-2">Ничего не найдено</p>' +
+          '<p class="text-base font-semibold text-ink">' + escapeHtml(text) + '</p>' +
+          '<p class="mt-1 text-sm text-muted">Попробуйте другое ключевое слово или вернитесь ко всем материалам.</p>' +
+          '<button type="button" id="resetFilterBtn" class="mt-5 inline-flex items-center px-4 py-2 rounded-xl border border-line bg-paper text-sm font-semibold text-ink hover:border-forest hover:text-forest transition-colors">Сбросить поиск</button>' +
+        '</div>'
+      );
+    }
 
-      grid.innerHTML = ARTICLES.map((article, index) => {
-        return `
-          <article
-            data-article-id="${escapeHtml(article.id)}"
-            tabindex="0"
-            role="button"
-            class="group cursor-pointer flex flex-col bg-surface border border-line rounded-2xl p-6 transition-all duration-200 hover:border-forest/50 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-forest/40"
-          >
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-2.5 py-0.5 rounded-md bg-sage text-forest font-mono text-[11px] font-medium">
-                ${escapeHtml(article.category)}
-              </span>
-              <span class="font-mono text-[11px] text-muted">
-                ${escapeHtml(article.readTime)}
-              </span>
-            </div>
-
-            <h3 class="text-lg font-bold text-ink leading-snug group-hover:text-forest transition-colors">
-              ${escapeHtml(article.title)}
-            </h3>
-
-            <p class="mt-2.5 text-sm text-muted leading-relaxed flex-1">
-              ${escapeHtml(article.summary)}
-            </p>
-
-            <div class="mt-5 pt-4 border-t border-line/80 flex items-center justify-between text-xs font-semibold text-forest">
-              <span>Читать конспект</span>
-              <span class="font-mono text-muted group-hover:text-forest group-hover:translate-x-0.5 transition-all">
-                0${index + 1} →
-              </span>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('[data-article-id]').forEach((card) => {
-        const openHandler = () => openArticleModal(card.getAttribute('data-article-id'));
-        card.addEventListener('click', openHandler);
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openHandler();
-          }
-        });
+    function bindResetFilterButton() {
+      const btn = document.getElementById('resetFilterBtn');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        state.activeTab = 'Все материалы';
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderTabs();
+        renderActiveContent();
       });
     }
 
     function openArticleModal(articleId) {
-      const article = ARTICLES.find((a) => a.id === articleId);
+      const article = ARTICLES.find(function (a) {
+        return a.id === articleId;
+      });
       if (!article) return;
 
       document.getElementById('articleModalCategory').textContent = article.category;
@@ -1194,50 +1173,40 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
 
       const body = document.getElementById('articleModalBody');
       body.innerHTML = article.blocks
-        .map((block, idx) => {
+        .map(function (block, idx) {
           if (block.type === 'heading') {
-            return `<h4 class="text-base sm:text-lg font-bold text-ink pt-2">${escapeHtml(block.text)}</h4>`;
+            return '<h4 class="text-base sm:text-lg font-bold text-ink pt-2">' + escapeHtml(block.text) + '</h4>';
           }
           if (block.type === 'paragraph') {
-            return `<p class="text-ink/85 leading-relaxed">${escapeHtml(block.text)}</p>`;
+            return '<p class="text-ink/85 leading-relaxed">' + escapeHtml(block.text) + '</p>';
           }
           if (block.type === 'list') {
             const items = (block.items || [])
-              .map(
-                (item) => `
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-forest shrink-0"></span>
-                  <span>${escapeHtml(item)}</span>
-                </li>`
-              )
+              .map(function (item) {
+                return '<li class="flex items-start gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-forest shrink-0"></span><span>' + escapeHtml(item) + '</span></li>';
+              })
               .join('');
-            return `<ul class="space-y-2.5 text-ink/90">${items}</ul>`;
+            return '<ul class="space-y-2.5 text-ink/90">' + items + '</ul>';
           }
           if (block.type === 'code') {
-            return `
-              <div class="rounded-xl border border-line bg-paper overflow-hidden">
-                <div class="px-4 py-2 border-b border-line bg-surface flex items-center justify-between gap-2">
-                  <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-forest">${escapeHtml(block.lang || 'CODE')}</span>
-                  <button
-                    type="button"
-                    data-copy-article-code="${idx}"
-                    class="font-mono text-[11px] text-muted hover:text-forest transition-colors"
-                  >
-                    Копировать
-                  </button>
-                </div>
-                <pre class="code-scroll p-4 font-mono text-xs sm:text-[13px] text-ink overflow-x-auto leading-relaxed"><code>${escapeHtml(block.code)}</code></pre>
-              </div>
-            `;
+            return (
+              '<div class="rounded-xl border border-line bg-paper overflow-hidden">' +
+                '<div class="px-4 py-2 border-b border-line bg-surface flex items-center justify-between gap-2">' +
+                  '<span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-forest">' + escapeHtml(block.lang || 'CODE') + '</span>' +
+                  '<button type="button" data-copy-article-code="' + idx + '" class="font-mono text-[11px] text-muted hover:text-forest transition-colors">Копировать</button>' +
+                '</div>' +
+                '<pre class="code-scroll p-4 font-mono text-xs sm:text-[13px] text-ink overflow-x-auto leading-relaxed"><code>' + escapeHtml(block.code) + '</code></pre>' +
+              '</div>'
+            );
           }
           return '';
         })
         .join('');
 
-      body.querySelectorAll('button[data-copy-article-code]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+      body.querySelectorAll('button[data-copy-article-code]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
           const idx = Number(btn.getAttribute('data-copy-article-code'));
-          const codeText = article.blocks[idx]?.code || '';
+          const codeText = article.blocks[idx] ? article.blocks[idx].code : '';
           copyTextToClipboard(codeText, 'Код из статьи скопирован');
         });
       });
@@ -1252,80 +1221,15 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
       document.body.style.overflow = '';
     }
 
-    // --- Рендер подсказок (Аккордеон) ---
-    function renderTips() {
-      const container = document.getElementById('tipsAccordion');
-
-      container.innerHTML = TIPS.map((tip) => {
-        const isOpen = state.openTipId === tip.id;
-
-        return `
-          <div class="bg-surface border rounded-2xl transition-colors duration-200 ${
-            isOpen ? 'border-forest/45' : 'border-line hover:border-ink/25'
-          }">
-            <button
-              type="button"
-              data-tip-toggle="${escapeHtml(tip.id)}"
-              aria-expanded="${isOpen}"
-              class="w-full text-left px-5 py-4 sm:px-6 sm:py-5 flex items-start justify-between gap-4"
-            >
-              <div class="space-y-1.5">
-                <span class="inline-block px-2 py-0.5 rounded bg-sage text-forest font-mono text-[11px] font-medium">
-                  ${escapeHtml(tip.tag)}
-                </span>
-                <h3 class="text-sm sm:text-base font-bold text-ink leading-snug">
-                  ${escapeHtml(tip.question)}
-                </h3>
-              </div>
-              <span class="mt-1 w-7 h-7 rounded-lg border border-line bg-paper flex items-center justify-center shrink-0 text-muted transition-transform duration-200 ${
-                isOpen ? 'rotate-45 text-forest border-forest/30 bg-sage/50' : ''
-              }">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                </svg>
-              </span>
-            </button>
-
-            ${
-              isOpen
-                ? `<div class="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 border-t border-line/70">
-                    <p class="mt-4 text-sm sm:text-[15px] text-muted leading-relaxed">
-                      ${escapeHtml(tip.answer)}
-                    </p>
-                    ${
-                      tip.code
-                        ? `<pre class="code-scroll mt-3.5 p-3.5 rounded-xl bg-paper border border-line font-mono text-xs text-ink overflow-x-auto leading-relaxed"><code>${escapeHtml(tip.code)}</code></pre>`
-                        : ''
-                    }
-                  </div>`
-                : ''
-            }
-          </div>
-        `;
-      }).join('');
-
-      container.querySelectorAll('button[data-tip-toggle]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-tip-toggle');
-          state.openTipId = state.openTipId === id ? null : id;
-          renderTips();
-        });
-      });
-    }
-
-    // --- Инициализация всех обработчиков событий ---
     function init() {
-      // Текущий год в подвале
       document.getElementById('currentYear').textContent = String(new Date().getFullYear());
 
-      // Инициализация кнопки переключения темы
       updateThemeToggleUI();
       document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
 
-      // Отслеживание смены системной темы, если пользователь ещё не выбрал вручную
       if (window.matchMedia) {
         const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        const handleSystemThemeChange = (e) => {
+        const handleSystemThemeChange = function (e) {
           try {
             if (!localStorage.getItem(THEME_STORAGE_KEY)) {
               document.documentElement.classList.toggle('dark', e.matches);
@@ -1338,51 +1242,49 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
         }
       }
 
-      // Первичный рендер
-      updateProgressUI();
-      renderTabs();
-      renderLessons();
-      renderArticles();
-      renderTips();
-
-      // Поиск по урокам
-      const searchInput = document.getElementById('lessonSearchInput');
-      const clearSearchBtn = document.getElementById('clearSearchBtn');
-
-      searchInput.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
-        renderLessons();
+      document.querySelectorAll('[data-nav-tab]').forEach(function (navBtn) {
+        navBtn.addEventListener('click', function () {
+          state.activeTab = navBtn.getAttribute('data-nav-tab');
+          renderTabs();
+          renderActiveContent();
+          const catalogEl = document.getElementById('catalog');
+          if (catalogEl) {
+            catalogEl.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
       });
 
-      clearSearchBtn.addEventListener('click', () => {
+      updateProgressUI();
+      renderTabs();
+      renderActiveContent();
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', function (e) {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        renderActiveContent();
+      });
+
+      clearSearchBtn.addEventListener('click', function () {
         state.searchQuery = '';
         searchInput.value = '';
         clearSearchBtn.classList.add('hidden');
-        renderLessons();
+        renderActiveContent();
         searchInput.focus();
       });
 
-      document.getElementById('resetFilterBtn').addEventListener('click', () => {
-        state.activeTab = 'Все уроки';
-        state.searchQuery = '';
-        searchInput.value = '';
-        clearSearchBtn.classList.add('hidden');
-        renderTabs();
-        renderLessons();
-      });
-
-      // Сброс прогресса (в 2 клика без confirm/alert)
       const resetProgressBtn = document.getElementById('resetProgressBtn');
       let confirmResetStep = false;
       let resetTimer = null;
 
-      resetProgressBtn.addEventListener('click', () => {
+      resetProgressBtn.addEventListener('click', function () {
         if (!confirmResetStep) {
           confirmResetStep = true;
           resetProgressBtn.textContent = 'Точно сбросить?';
           clearTimeout(resetTimer);
-          resetTimer = setTimeout(() => {
+          resetTimer = setTimeout(function () {
             confirmResetStep = false;
             resetProgressBtn.textContent = 'Сбросить';
           }, 3000);
@@ -1393,18 +1295,16 @@ HAVING COUNT(p.ProductID) > 3 AND AVG(p.Price) > 1000;`,
         state.completedIds.clear();
         saveCompletedLessons();
         updateProgressUI();
-        renderLessons();
+        renderActiveContent();
         showToast('Прогресс обучения сброшен');
       });
 
-      // Модальное окно статьи
       document.getElementById('closeArticleModalBtn').addEventListener('click', closeArticleModal);
-      document.getElementById('articleModal').addEventListener('click', (e) => {
+      document.getElementById('articleModal').addEventListener('click', function (e) {
         if (e.target.id === 'articleModal') closeArticleModal();
       });
 
-      // Закрытие модального окна по Escape
-      document.addEventListener('keydown', (e) => {
+      document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
           closeArticleModal();
         }
