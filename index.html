@@ -1,2577 +1,314 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Учебный портал — БД, C# и Демоэкзамен | dimka.fun</title>
-  <meta name="description" content="Видеоуроки по базам данных (MySQL), C#, Entity Framework, WPF и подготовке к демонстрационному экзамену 2024 и 2026 с подробными конспектами и примерами кода." />
-  <meta name="theme-color" content="#F6F7F4" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0E1210" media="(prefers-color-scheme: dark)" />
-  <meta property="og:title" content="Учебный портал — БД, C# и Демоэкзамен" />
-  <meta property="og:description" content="Структурированные видеоуроки (VK Видео и YouTube), учебные конспекты с примерами SQL/C#, разбор частых ошибок и шпаргалки для студентов." />
+  <title>dbcode.ru — Видеоуроки по БД, C# и Демоэкзамену с конспектами</title>
+  <meta name="description" content="Бесплатный учебный портал для студентов: MySQL, SQL Server, C#, WPF, Entity Framework и подготовка к демонстрационному экзамену 2024 и 2026 с подробными конспектами и примерами кода." />
+  <meta name="theme-color" content="#0D0E10" />
+  <meta property="og:title" content="dbcode.ru — Видеоуроки по БД и C# с конспектами" />
+  <meta property="og:description" content="Видеоуроки в VK Видео и на YouTube, конспекты с примерами SQL/C#, разбор частых ошибок и шпаргалки для студентов." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://dimka.fun/" />
+  <meta property="og:url" content="https://dbcode.ru/" />
   <meta property="og:locale" content="ru_RU" />
-  <link rel="canonical" href="https://dimka.fun/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23156D3F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='monospace' font-weight='700' font-size='26'%3EDB%3C/text%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://dbcode.ru/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -3 13 13'%3E%3Crect x='-2' y='-3' width='13' height='13' fill='%230D0E10'/%3E%3Cpath d='M1 0h7v1H1z M0 1h9v1H0z M0 2h2v2H0z M4 2h1v2H4z M7 2h2v2H7z M1 4h7v1H1z M2 5h1v1H2z M4 5h1v1H4z M6 5h1v1H6z M2 6h5v1H2z' fill='%2394E02B'/%3E%3C/svg%3E" />
 
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('dimka_portal_theme_v2');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (saved === 'dark' || (!saved && prefersDark)) {
-          document.documentElement.classList.add('dark');
-        }
-      } catch (e) {}
+        var saved = localStorage.getItem('dbcode_theme_v1');
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
     })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            paper: 'rgb(var(--c-paper) / <alpha-value>)',
-            surface: 'rgb(var(--c-surface) / <alpha-value>)',
-            elevated: 'rgb(var(--c-elevated) / <alpha-value>)',
-            line: 'rgb(var(--c-line) / <alpha-value>)',
-            ink: 'rgb(var(--c-ink) / <alpha-value>)',
-            muted: 'rgb(var(--c-muted) / <alpha-value>)',
-            accent: 'rgb(var(--c-accent) / <alpha-value>)',
-            'accent-hover': 'rgb(var(--c-accent-hover) / <alpha-value>)',
-            soft: 'rgb(var(--c-soft) / <alpha-value>)',
-            'warn-bg': 'rgb(var(--c-warn-bg) / <alpha-value>)',
-            'warn-line': 'rgb(var(--c-warn-line) / <alpha-value>)',
-            'warn-ink': 'rgb(var(--c-warn-ink) / <alpha-value>)',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-            serif: ['Lora', 'Georgia', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    :root {
-      --c-paper: 246 247 244;
-      --c-surface: 255 255 255;
-      --c-elevated: 250 251 249;
-      --c-line: 227 231 225;
-      --c-ink: 20 26 22;
-      --c-muted: 85 97 89;
-      --c-accent: 21 109 63;
-      --c-accent-hover: 15 84 48;
-      --c-soft: 235 245 239;
-      --c-warn-bg: 253 245 239;
-      --c-warn-line: 234 205 184;
-      --c-warn-ink: 158 72 34;
-      color-scheme: light;
-    }
-
-    html.dark {
-      --c-paper: 14 18 16;
-      --c-surface: 21 27 24;
-      --c-elevated: 28 36 32;
-      --c-line: 37 48 42;
-      --c-ink: 237 242 238;
-      --c-muted: 152 166 157;
-      --c-accent: 67 181 118;
-      --c-accent-hover: 85 201 137;
-      --c-soft: 23 41 31;
-      --c-warn-bg: 36 25 20;
-      --c-warn-line: 78 51 39;
-      --c-warn-ink: 237 161 118;
-      color-scheme: dark;
-    }
-
-    body, header, footer, section, article, button, a, input {
-      transition-property: background-color, border-color, color;
-      transition-duration: 180ms;
-      transition-timing-function: ease;
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .stagger-item {
-      opacity: 0;
-      animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes modalShow {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.99);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .modal-enter {
-      animation: modalShow 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .inline-code {
-      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-      font-size: 0.85em;
-      padding: 0.12rem 0.38rem;
-      border-radius: 0.375rem;
-      background-color: rgb(var(--c-paper));
-      border: 1px solid rgb(var(--c-line));
-      color: rgb(var(--c-accent));
-      word-break: break-word;
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    .code-scroll::-webkit-scrollbar {
-      height: 6px;
-      width: 6px;
-    }
-    .code-scroll::-webkit-scrollbar-track {
-      background: rgb(var(--c-paper));
-    }
-    .code-scroll::-webkit-scrollbar-thumb {
-      background: rgb(var(--c-line));
-      border-radius: 999px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .stagger-item,
-      .modal-enter {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      * {
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/modal.css" />
 </head>
-<body class="bg-paper text-ink font-sans antialiased selection:bg-soft selection:text-accent overflow-x-hidden min-h-screen flex flex-col">
-
-  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-line">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="#all" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
-        <span class="w-8 h-8 rounded-lg bg-accent text-white dark:text-[#0E1210] font-mono text-xs font-bold flex items-center justify-center tracking-tight group-hover:bg-accent-hover transition-colors">
-          DB
+<body>
+  <!-- Шапка -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#all" class="brand" aria-label="dbcode.ru — на главную">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="36" height="36" viewBox="-1.5 -2.5 12 12">
+            <defs>
+              <path id="brand-skull" d="M1 0h7v1H1z M0 1h9v1H0z M0 2h2v2H0z M4 2h1v2H4z M7 2h2v2H7z M1 4h7v1H1z M2 5h1v1H2z M4 5h1v1H4z M6 5h1v1H6z M2 6h5v1H2z" />
+            </defs>
+            <use href="#brand-skull" class="skull-light" x="0.5" y="0.25" />
+            <use href="#brand-skull" class="skull-dark" x="-0.5" y="-0.25" />
+            <use href="#brand-skull" class="skull-main" />
+          </svg>
         </span>
-        <div class="leading-tight">
-          <span class="block text-sm font-bold tracking-tight text-ink">Учебный портал</span>
-          <span class="hidden sm:block text-[11px] font-mono text-muted">dimka.fun</span>
-        </div>
+        <span class="brand-text">
+          <span class="brand-domain mono">dbcode.ru</span>
+          <span class="brand-sub">БД · C# · Демоэкзамен</span>
+        </span>
       </a>
 
-      <div class="flex-1 max-w-md mx-1 sm:mx-4">
-        <div class="relative">
-          <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35m0 0A7.5 7.5 0 1 0 6.05 6.05a7.5 7.5 0 0 0 10.6 10.6Z" />
-          </svg>
-          <input
-            type="text"
-            id="searchInput"
-            placeholder="Поиск по урокам, конспектам и коду..."
-            aria-label="Поиск по материалам"
-            class="w-full pl-9 pr-14 py-2 rounded-xl bg-surface border border-line text-sm text-ink placeholder:text-muted/80 focus:outline-none focus:border-accent focus:ring-2 focus:ring-soft transition-all"
-          />
-          <button
-            type="button"
-            id="clearSearchBtn"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-muted hover:text-ink hover:bg-paper"
-            aria-label="Очистить поиск"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-            </svg>
-          </button>
-          <kbd id="searchKbdHint" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md border border-line bg-paper font-mono text-[10px] text-muted absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">/</kbd>
-        </div>
+      <label class="search-field">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-4-4" />
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          aria-label="Поиск по урокам, конспектам, SQL, C# и ошибкам"
+          placeholder="Урок, конспект, SQL, C#, ошибка"
+          autocomplete="off"
+        />
+        <button type="button" id="clearSearchBtn" class="search-clear is-hidden" aria-label="Очистить поиск">×</button>
+        <kbd id="searchKbdHint" class="search-kbd mono">/</kbd>
+      </label>
+
+      <div class="header-progress" title="Общий прогресс по видеоурокам">
+        <span class="header-progress-label">Пройдено</span>
+        <span class="header-progress-val mono"><span id="headerProgressDone">0</span> / <span id="headerProgressTotal">16</span></span>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface border border-line" title="Общий прогресс по видеоурокам">
-          <span class="w-2 h-2 rounded-full bg-accent"></span>
-          <span class="font-mono text-xs font-semibold text-ink"><span id="headerProgressDone">0</span> / <span id="headerProgressTotal">15</span></span>
-        </div>
-
-        <button
-          type="button"
-          id="themeToggleBtn"
-          class="w-9 h-9 rounded-xl border border-line bg-surface text-muted hover:text-accent hover:border-accent/60 flex items-center justify-center transition-colors"
-          aria-label="Переключить тему оформления"
-          title="Переключить тему"
-        >
-          <svg id="iconSun" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
-          </svg>
-          <svg id="iconMoon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
-          </svg>
-        </button>
+      <div class="seg-switch" role="group" aria-label="Тема оформления">
+        <button type="button" class="sw" data-theme-set="dark" aria-pressed="true">Тёмная</button>
+        <button type="button" class="sw" data-theme-set="light" aria-pressed="false">Светлая</button>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+  <main class="page-main">
+    <!-- Hero -->
+    <section class="wrap hero" aria-label="Обзор портала">
+      <div class="hero-left">
+        <h1 class="hero-title">Видеоуроки по БД и C# с конспектами</h1>
+        <p class="hero-desc">
+          Бесплатный портал для студентов: MySQL, SQL Server, C#, WPF, Entity Framework и подготовка к демоэкзамену. Видео на VK Видео и YouTube, к урокам — конспекты с кодом и разбором ошибок. Прогресс хранится в вашем браузере, регистрация не нужна.
+        </p>
 
-    <section class="pb-7 border-b border-line">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div class="lg:col-span-7 flex flex-col justify-between">
-          <div>
-            <p class="font-mono text-xs uppercase tracking-wider text-accent font-semibold mb-2">Базы данных · C# · Демоэкзамен</p>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink leading-tight">
-              Практические видеоуроки и&nbsp;<span class="font-serif italic font-medium text-accent">конспекты</span> для студентов
-            </h1>
-            <p class="mt-2.5 text-sm sm:text-[15px] text-muted leading-relaxed max-w-2xl">
-              Все разборы доступны в VK Видео и на YouTube. Открывайте карточки, чтобы переходить к видео, читать подробные конспекты с примерами SQL/C# и отслеживать свой прогресс.
-            </p>
-          </div>
-
-          <div class="mt-5 pt-4 border-t border-line/80">
-            <div class="flex items-center justify-between gap-3 text-xs mb-2">
-              <span class="font-medium text-muted">Прогресс: <strong id="sectionProgressLabel" class="text-ink font-semibold">Все уроки</strong></span>
-              <div class="flex items-center gap-3">
-                <span class="font-mono font-semibold text-accent" id="sectionProgressText">0 / 15 (0%)</span>
-                <button type="button" id="resetProgressBtn" class="hidden font-mono text-[11px] text-muted hover:text-ink underline underline-offset-4">Сбросить</button>
-              </div>
-            </div>
-            <div class="h-1.5 w-full bg-surface rounded-full overflow-hidden border border-line">
-              <div id="sectionProgressBar" class="h-full bg-accent rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
-            </div>
+        <div class="progress-head">
+          <span class="progress-scope">Раздел: <span id="sectionProgressLabel">Все уроки</span></span>
+          <div class="progress-head-right">
+            <span id="sectionProgressText" class="mono progress-value">0 / 16 (0%)</span>
+            <button type="button" id="resetProgressBtn" class="btn-inline-link is-hidden">Сбросить</button>
           </div>
         </div>
+        <div
+          id="sectionProgressBar"
+          class="seg-bar"
+          role="progressbar"
+          aria-label="Прогресс по разделу"
+          aria-valuemin="0"
+          aria-valuemax="16"
+          aria-valuenow="0"
+        ></div>
+      </div>
 
-        <div class="lg:col-span-5">
-          <div id="nextLessonWidget" class="h-full bg-surface border border-line rounded-2xl p-5 flex flex-col justify-between gap-4"></div>
+      <aside class="next-card" aria-labelledby="nextLessonHeading">
+        <div class="next-card-query mono">
+          <span class="query-dot" aria-hidden="true"></span>
+          <span id="nextLessonQuery">SELECT * FROM lessons WHERE passed = 0 LIMIT 1;</span>
+        </div>
+        <div id="nextLessonWidget" class="next-card-body"></div>
+      </aside>
+    </section>
+
+    <!-- Полоса разделов -->
+    <div class="tabs-band">
+      <nav class="wrap tabs-nav" id="mainTabs" role="tablist" aria-label="Разделы"></nav>
+    </div>
+
+    <!-- Панель фильтров (для вкладок уроков) -->
+    <section id="lessonControlsBar" class="wrap controls-bar" aria-label="Фильтры и отображение">
+      <div id="quickTagsGroup" class="quick-tags" role="group" aria-label="Фильтр по тегам"></div>
+
+      <div class="controls-right">
+        <label class="hide-done-label">
+          <input type="checkbox" id="hideCompletedToggle" class="chk" />
+          <span>Скрыть пройденные</span>
+        </label>
+
+        <div class="seg-switch" role="group" aria-label="Вид списка">
+          <button type="button" class="sw" data-view-mode="grid" aria-pressed="false">Сетка</button>
+          <button type="button" class="sw on" data-view-mode="list" aria-pressed="true">Список</button>
         </div>
       </div>
     </section>
 
-    <section class="pt-6">
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-line" role="tablist" id="mainTabs" aria-label="Разделы портала"></div>
-
-      <div id="lessonControlsBar" class="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div id="tagFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
-
-        <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-medium text-muted hover:text-ink">
-            <input type="checkbox" id="hideCompletedToggle" class="sr-only peer" />
-            <span class="w-8 h-4.5 rounded-full bg-line peer-checked:bg-accent relative transition-colors flex items-center p-0.5">
-              <span class="w-3.5 h-3.5 rounded-full bg-surface transition-transform peer-checked:translate-x-3.5"></span>
-            </span>
-            <span>Скрыть пройденные</span>
-          </label>
-
-          <div class="inline-flex items-center p-0.5 rounded-xl bg-surface border border-line" role="group" aria-label="Вид отображения">
-            <button type="button" data-view-mode="grid" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>
-              <span>Сетка</span>
-            </button>
-            <button type="button" data-view-mode="roadmap" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
-              <span>Маршрут</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div id="contentArea" class="mt-6"></div>
+    <!-- Каталог уроков / статей / подсказок -->
+    <section class="wrap catalog-wrap" aria-label="Каталог материалов">
+      <div id="contentArea"></div>
     </section>
-
   </main>
 
-  <footer class="mt-12 border-t border-line bg-surface">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-xs sm:text-sm text-muted">
-        © <span id="currentYear">2026</span> Все права защищены.
-      </p>
-
+  <!-- Подвал -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
       <a
         href="https://t.me/markstixiagames"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent text-white dark:text-[#0E1210] text-sm font-semibold hover:bg-accent-hover transition-colors"
+        class="footer-tg"
       >
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 3L3 10.5l6 2.2L11.5 20l3.2-4.3L19 19z" />
+          <path d="M9 12.7L21 3" />
         </svg>
-        <span>Telegram</span>
+        <span>Telegram-канал</span>
       </a>
+
+      <span class="mono">© <span id="currentYear">2026</span> dbcode.ru</span>
+
+      <button type="button" id="openLegalBtn" class="footer-legal-btn">Правовая информация</button>
     </div>
   </footer>
 
+  <!-- Модальное окно «Все теги» (группированный фильтр из макета) -->
+  <div
+    id="tagsModal"
+    class="modal-overlay is-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tagsModalTitle"
+  >
+    <div class="modal-window modal-window--tags">
+      <div class="modal-header modal-header--compact">
+        <h2 id="tagsModalTitle" class="modal-title-sm">Все теги</h2>
+        <button type="button" id="closeTagsModalBtn" class="btn" aria-label="Свернуть список тегов">Свернуть</button>
+      </div>
+
+      <div id="tagsModalBody" class="modal-body tags-modal-body"></div>
+
+      <div class="modal-footer">
+        <span id="tagsModalSelectedInfo" class="tags-selected-info">Выбрано: 0</span>
+        <div class="modal-footer-actions">
+          <button type="button" id="tagsModalResetBtn" class="btn">Сбросить</button>
+          <button type="button" id="tagsModalApplyBtn" class="btn pri">Показать уроки</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно урока -->
   <div
     id="lessonModal"
-    class="hidden fixed inset-0 z-50 bg-ink/55 dark:bg-black/75 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-5"
+    class="modal-overlay is-hidden"
     role="dialog"
     aria-modal="true"
     aria-labelledby="lessonModalTitle"
   >
-    <div class="modal-enter bg-surface border border-line rounded-2xl w-full max-w-[920px] max-h-[93vh] flex flex-col overflow-hidden">
-      <div class="px-4 sm:px-6 py-4 border-b border-line flex items-start justify-between gap-3 bg-elevated">
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-            <span id="lessonModalBadge" class="px-2 py-0.5 rounded-md bg-soft text-accent font-mono text-[11px] font-semibold"></span>
-            <span id="lessonModalNotesFlag" class="hidden px-2 py-0.5 rounded-md border border-accent/35 bg-soft text-accent font-mono text-[11px] font-semibold">Конспект</span>
-            <span id="lessonModalTags" class="flex flex-wrap items-center gap-1"></span>
+    <div class="modal-window modal-window--wide">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <div class="meta modal-meta-row">
+            <span id="lessonModalBadge"></span>
+            <span id="lessonModalNotesFlag" class="mark is-hidden">Конспект</span>
+            <span id="lessonModalTags" class="tags"></span>
           </div>
-          <h2 id="lessonModalTitle" class="text-base sm:text-xl font-bold tracking-tight text-ink leading-snug"></h2>
+          <h2 id="lessonModalTitle" class="modal-title"></h2>
         </div>
 
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            id="modalShareLessonBtn"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-line bg-surface text-xs font-semibold text-ink hover:border-accent hover:text-accent transition-colors"
-            title="Скопировать прямую ссылку на урок"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>
-            <span class="hidden sm:inline">Ссылка</span>
+        <div class="modal-header-actions">
+          <button type="button" id="modalShareLessonBtn" class="btn" title="Скопировать прямую ссылку на урок">
+            Ссылка
           </button>
-          <button
-            type="button"
-            id="closeLessonModalBtn"
-            class="p-2 rounded-xl border border-line bg-surface text-muted hover:text-ink hover:border-ink/30"
-            aria-label="Закрыть окно урока"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-            </svg>
+          <button type="button" id="closeLessonModalBtn" class="btn" aria-label="Закрыть окно урока">
+            Закрыть
           </button>
         </div>
       </div>
 
-      <div id="lessonModalBody" class="px-4 sm:px-6 py-5 overflow-y-auto space-y-6 scroll-smooth"></div>
+      <div id="lessonModalBody" class="modal-body"></div>
 
-      <div class="px-4 sm:px-6 py-3.5 border-t border-line bg-elevated flex items-center justify-between gap-2.5">
-        <button type="button" id="modalPrevLessonBtn" class="px-3.5 py-2 rounded-xl border border-line bg-surface text-xs sm:text-sm font-semibold text-ink hover:border-accent hover:text-accent disabled:opacity-40 disabled:pointer-events-none transition-colors">← Предыдущий урок</button>
-        <button type="button" id="modalNextLessonBtn" class="px-3.5 py-2 rounded-xl border border-line bg-surface text-xs sm:text-sm font-semibold text-ink hover:border-accent hover:text-accent disabled:opacity-40 disabled:pointer-events-none transition-colors">Следующий урок →</button>
+      <div class="modal-footer">
+        <button type="button" id="modalPrevLessonBtn" class="btn">← Предыдущий урок</button>
+        <button type="button" id="modalNextLessonBtn" class="btn">Следующий урок →</button>
       </div>
     </div>
   </div>
 
+  <!-- Модальное окно статьи -->
   <div
     id="articleModal"
-    class="hidden fixed inset-0 z-50 bg-ink/55 dark:bg-black/75 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-5"
+    class="modal-overlay is-hidden"
     role="dialog"
     aria-modal="true"
     aria-labelledby="articleModalTitle"
   >
-    <div class="modal-enter bg-surface border border-line rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="px-4 sm:px-6 py-4 border-b border-line flex items-start justify-between gap-4 bg-elevated">
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2 mb-1">
-            <span id="articleModalCategory" class="px-2 py-0.5 rounded-md bg-soft text-accent font-mono text-[11px] font-semibold"></span>
-            <span id="articleModalReadTime" class="font-mono text-xs text-muted"></span>
+    <div class="modal-window">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <div class="meta modal-meta-row">
+            <span id="articleModalCategory"></span>
+            <span id="articleModalReadTime"></span>
           </div>
-          <h2 id="articleModalTitle" class="text-base sm:text-xl font-bold tracking-tight text-ink leading-snug"></h2>
+          <h2 id="articleModalTitle" class="modal-title"></h2>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            id="modalShareArticleBtn"
-            class="p-2 rounded-xl border border-line bg-surface text-muted hover:text-accent hover:border-accent"
-            aria-label="Скопировать ссылку на статью"
-            title="Скопировать ссылку"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>
+
+        <div class="modal-header-actions">
+          <button type="button" id="modalShareArticleBtn" class="btn" title="Скопировать ссылку на статью">
+            Ссылка
           </button>
-          <button
-            type="button"
-            id="closeArticleModalBtn"
-            class="p-2 rounded-xl border border-line bg-surface text-muted hover:text-ink hover:border-ink/30"
-            aria-label="Закрыть статью"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-            </svg>
+          <button type="button" id="closeArticleModalBtn" class="btn" aria-label="Закрыть статью">
+            Закрыть
           </button>
         </div>
       </div>
 
-      <div id="articleModalBody" class="px-4 sm:px-6 py-6 overflow-y-auto space-y-5 text-sm sm:text-[15px] text-ink/90 leading-relaxed"></div>
+      <div id="articleModalBody" class="modal-body article-prose"></div>
     </div>
   </div>
 
+  <!-- Модальное окно правовой информации -->
   <div
-    id="toastContainer"
-    class="fixed bottom-5 right-5 z-[60] pointer-events-none transition-all duration-300 opacity-0 translate-y-3"
-    role="status"
-    aria-live="polite"
+    id="legalModal"
+    class="modal-overlay is-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="legalModalTitle"
   >
-    <div class="bg-ink text-paper px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 border border-line/20">
-      <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
-      <span id="toastMessage">Готово</span>
+    <div class="modal-window modal-window--compact">
+      <div class="modal-header">
+        <div class="modal-header-info">
+          <div class="meta modal-meta-row">
+            <span>dbcode.ru</span>
+          </div>
+          <h2 id="legalModalTitle" class="modal-title">Правовая информация и данные</h2>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" id="closeLegalModalBtn" class="btn" aria-label="Закрыть окно">
+            Закрыть
+          </button>
+        </div>
+      </div>
+      <div id="legalModalBody" class="modal-body article-prose"></div>
     </div>
   </div>
 
-  <script>
-    const LESSONS = [
-      {
-        id: 'db-1',
-        categoryId: 'db',
-        category: 'БД',
-        num: '01',
-        title: 'Урок 1 - Создание базы данных, типы данных и таблицы',
-        tags: ['MySQL', 'DDL', 'Таблицы'],
-        vk: 'https://vkvideo.ru/video-114116191_456239027?list=ln-D3QglIshoZ7bP8LKwu',
-        yt: 'https://youtu.be/pNLmpmdFXbY',
-        notes: {
-          dbContext: 'online_shop (таблица users)',
-          theory: [
-            {
-              type: 'list',
-              items: [
-                '**Создание БД и выбор контекста:** команда `CREATE DATABASE IF NOT EXISTS online_shop;` создаёт базу и защищает скрипт от ошибки, если БД уже существует. Команда `USE online_shop;` переключает активный контекст, чтобы все дальнейшие запросы выполнялись именно в этой базе. Каждая SQL-инструкция завершается `;`.',
-                '**Правила именования:** в названиях баз, таблиц и столбцов запрещены пробелы и дефисы. В MySQL стандартом считается `snake_case` — строчные буквы через нижнее подчёркивание (`online_shop`, `full_name`, `created_at`).'
-              ]
-            },
-            {
-              type: 'subheading',
-              text: 'Основные типы данных MySQL'
-            },
-            {
-              type: 'table',
-              headers: ['Группа', 'Тип', 'Когда использовать'],
-              rows: [
-                ['Целые числа', '`TINYINT`, `SMALLINT`, `INT`, `BIGINT`', 'ID, возраст, счётчики. Модификатор `UNSIGNED` убирает отрицательные значения и удваивает максимум (`INT UNSIGNED` ≈ 4 млрд — достаточно для большинства систем; `BIGINT` — для мессенджеров и высоконагруженных логов).'],
-                ['Дробные числа', '`DECIMAL(10, 2)`', 'Деньги и точные расчёты (всего 10 цифр, 2 после запятой). `FLOAT` и `DOUBLE` подходят только для координат и измерений — они накапливают погрешность (`0.1 + 0.2 != 0.3`).'],
-                ['Строки', '`CHAR(N)`, `VARCHAR(N)`, `TEXT`', '`CHAR` — фиксированная длина (коды валют, ISO-коды); `VARCHAR` — переменная длина до N символов (email, ФИО); `TEXT` / `MEDIUMTEXT` / `LONGTEXT` — длинные описания.'],
-                ['Даты и время', '`DATE`, `DATETIME`, `TIME`, `TIMESTAMP`', '`DATE` — только дата; `DATETIME` — дата и время без привязки к часовому поясу; `TIMESTAMP` — хранится в UTC (32-bit, диапазон до 2038 года).'],
-                ['Прочие', '`BOOLEAN`, `ENUM`, `JSON`', '`BOOLEAN` (синоним `TINYINT(1)`) — флаги `TRUE`/`FALSE`; `ENUM` — фиксированный список допустимых значений; `JSON` — структурированные данные.']
-              ]
-            },
-            {
-              type: 'subheading',
-              text: 'Ограничения столбцов (Constraints) и вставка данных'
-            },
-            {
-              type: 'list',
-              items: [
-                '`PRIMARY KEY` — первичный ключ таблицы; автоматически включает `NOT NULL` и `UNIQUE`.',
-                '`AUTO_INCREMENT` — автоматическая нумерация (`1, 2, 3...`); счётчик не сбрасывается после удаления строк.',
-                '`NOT NULL`, `UNIQUE`, `CHECK (...)` — запрещают пустые значения, дубликаты и проверяют бизнес-условия на уровне БД.',
-                '`DEFAULT` — задаёт значение по умолчанию, включая системные функции вроде `CURRENT_TIMESTAMP`.',
-                '**Вставка записей (`INSERT INTO`):** всегда явно перечисляйте список заполняемых столбцов, пропуская `id` (автоинкремент) и `created_at` (значение по умолчанию). За один запрос можно вставить сразу несколько строк через запятую.'
-              ]
-            }
-          ],
-          examples: [
-            {
-              title: 'Создание базы данных online_shop и таблицы users',
-              lang: 'MySQL',
-              code: 'CREATE DATABASE IF NOT EXISTS online_shop\n    CHARACTER SET utf8mb4\n    COLLATE utf8mb4_unicode_ci;\n\nUSE online_shop;\n\nCREATE TABLE IF NOT EXISTS users (\n    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,\n    email VARCHAR(200) NOT NULL UNIQUE,\n    full_name VARCHAR(100) NOT NULL,\n    age TINYINT UNSIGNED CHECK (age IS NULL OR age >= 18),\n    balance DECIMAL(10, 2) NOT NULL DEFAULT 0.00,\n    role ENUM(\'покупатель\', \'менеджер\', \'админ\') NOT NULL DEFAULT \'покупатель\',\n    is_active BOOLEAN NOT NULL DEFAULT TRUE,\n    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP\n);'
-            },
-            {
-              title: 'Вставка одной и нескольких записей в таблицу',
-              lang: 'MySQL',
-              code: 'INSERT INTO users (email, full_name, age, balance, role, is_active)\nVALUES\n    (\'test@mail.ru\', \'Иванов Иван Иванович\', 20, 0.00, \'админ\', TRUE),\n    (\'petrov@mail.ru\', \'Петров Пётр\', 28, 1500.00, \'покупатель\', TRUE);'
-            }
-          ],
-          mistakes: [
-            {
-              title: 'Использование FLOAT или DOUBLE для цен и баланса',
-              text: 'Из-за двоичного представления чисел с плавающей точкой появляются погрешности вроде `0.30000000000000004`. Для денежных сумм всегда применяйте `DECIMAL(M, D)`.'
-            },
-            {
-              title: 'Ожидание сброса AUTO_INCREMENT после DELETE',
-              text: 'Если удалить запись с `id = 3` из пяти строк, следующая вставленная строка получит `id = 6`, а не `3`. Это штатное поведение СУБД для сохранения целостности внешних ссылок.'
-            },
-            {
-              title: 'Нарушение CHECK или ENUM при вставке',
-              text: 'Передача значения `\'admin\'` вместо `\'админ\'` для `ENUM` или `age = 8` при ограничении `age >= 18` приведёт к отклонению всего `INSERT` с ошибкой.'
-            },
-            {
-              title: 'Забытая команда USE online_shop',
-              text: 'Если не переключить контекст базы перед `CREATE TABLE`, MySQL вернёт ошибку `No database selected`.'
-            }
-          ],
-          extras: [
-            {
-              title: 'Кодировка utf8mb4 по умолчанию',
-              text: 'Всегда указывайте `CHARACTER SET utf8mb4` и `COLLATE utf8mb4_unicode_ci` при создании БД, чтобы корректно сохранялись кириллица, любые национальные алфавиты и спецсимволы.'
-            },
-            {
-              title: 'Почему роли в реальных проектах выносят в отдельную таблицу',
-              text: 'Добавление нового значения в `ENUM` требует выполнения `ALTER TABLE`, что способно заблокировать крупную таблицу. В продакшене для ролей и статусов создают отдельный справочник `roles` и связывают его через внешний ключ.'
-            },
-            {
-              title: 'Кавычки в MySQL',
-              text: 'Строковые значения всегда пишутся в одинарных кавычках `\'текст\'`, а имена таблиц и полей при совпадении с зарезервированными словами (например, `order`) экранируются обратными кавычками `` `order` ``.'
-            }
-          ]
-        }
-      },
-      {
-        id: 'db-2',
-        categoryId: 'db',
-        category: 'БД',
-        num: '02',
-        title: 'Урок 2 - SELECT, WHERE, UPDATE, DELETE, ALTER TABLE, FOREIGN KEY и INNER JOIN',
-        tags: ['MySQL', 'DML', 'JOIN'],
-        vk: 'https://vkvideo.ru/video-114116191_456239028?list=ln-iZESxMaLieFUCFzJat',
-        yt: 'https://youtu.be/5OIY74wUKY8',
-        notes: {
-          dbContext: 'online_shop (таблицы users и orders)',
-          theory: [
-            {
-              type: 'list',
-              items: [
-                '**Выборка данных (`SELECT`):** запись `SELECT *` удобна только для быстрого осмотра таблицы; в рабочих запросах всегда перечисляйте конкретные столбцы.',
-                '**Фильтрация, сортировка и лимит:** `WHERE` задаёт условия отбора с логическими операторами `AND` и `OR`; `ORDER BY col DESC` сортирует по убыванию (`ASC` — по возрастанию, используется по умолчанию); `LIMIT N` ограничивает число возвращаемых строк.',
-                '**Изменение и удаление данных:** `UPDATE таблица SET поле = значение WHERE условие;` обновляет выбранные строки, а `DELETE FROM таблица WHERE условие;` удаляет их.',
-                '**Изменение структуры таблицы (`ALTER TABLE`):** позволяет развивать схему без пересоздания таблицы — добавлять столбцы (`ADD COLUMN ... AFTER ...`), менять их тип или длину (`MODIFY COLUMN`) и удалять ненужные (`DROP COLUMN`).'
-              ]
-            },
-            {
-              type: 'subheading',
-              text: 'Внешние ключи (FOREIGN KEY) и объединение INNER JOIN'
-            },
-            {
-              type: 'list',
-              items: [
-                '**Ссылочная целостность (`FOREIGN KEY`):** связывает дочернюю таблицу с родительской и не позволяет вставить заказ с несуществующим `user_id`. Тип данных внешнего ключа обязан в точности совпадать с первичным ключом (включая модификатор `UNSIGNED`).',
-                '`ON DELETE RESTRICT` — запрещает удаление пользователя, если за ним уже числятся заказы.',
-                '`ON UPDATE CASCADE` — при изменении `users.id` автоматически обновляет связанное значение `orders.user_id`.',
-                '**`INNER JOIN` (можно писать просто `JOIN`):** возвращает только те строки, для которых нашлось совпадение по условию `ON` в обеих таблицах. Псевдонимы столбцов в выдаче задаются через `AS`.'
-              ]
-            }
-          ],
-          examples: [
-            {
-              title: 'Выборка с фильтрацией, сортировкой и ограничением',
-              lang: 'MySQL',
-              code: 'SELECT id, full_name, email, balance\nFROM users\nWHERE is_active = TRUE AND balance >= 0\nORDER BY balance DESC\nLIMIT 10;'
-            },
-            {
-              title: 'Обновление баланса и удаление записи с WHERE',
-              lang: 'MySQL',
-              code: 'UPDATE users\nSET balance = balance + 500\nWHERE email = \'test@mail.ru\';\n\nDELETE FROM users\nWHERE id = 1;'
-            },
-            {
-              title: 'Эволюция структуры таблицы через ALTER TABLE',
-              lang: 'MySQL',
-              code: 'ALTER TABLE users ADD COLUMN phone VARCHAR(20) NULL AFTER full_name;\nALTER TABLE users MODIFY COLUMN phone VARCHAR(30) NULL;\nALTER TABLE users DROP COLUMN phone;'
-            },
-            {
-              title: 'Создание таблицы orders с FOREIGN KEY и запрос с INNER JOIN',
-              lang: 'MySQL',
-              code: 'CREATE TABLE IF NOT EXISTS orders (\n    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,\n    user_id INT UNSIGNED NOT NULL,\n    total_amount DECIMAL(10, 2) NOT NULL,\n    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,\n    CONSTRAINT fk_orders_user\n        FOREIGN KEY (user_id) REFERENCES users(id)\n        ON DELETE RESTRICT\n        ON UPDATE CASCADE\n);\n\nSELECT\n    orders.id AS order_id,\n    users.full_name,\n    users.email,\n    orders.total_amount,\n    orders.created_at\nFROM orders\nINNER JOIN users ON orders.user_id = users.id;'
-            }
-          ],
-          mistakes: [
-            {
-              title: 'Запуск UPDATE или DELETE без условия WHERE',
-              text: 'Запрос изменит или уничтожит все строки таблицы. Безопасная привычка: сначала выполните `SELECT * FROM ... WHERE ...` с тем же условием, проверьте список строк и только затем запускайте `UPDATE` или `DELETE`.'
-            },
-            {
-              title: 'Ошибка Error 3780 при создании FOREIGN KEY',
-              text: 'Возникает из-за несовпадения типов связываемых колонок. Чаще всего в `users.id` указан `INT UNSIGNED`, а в `orders.user_id` забывают добавить `UNSIGNED`.'
-            },
-            {
-              title: 'Забытые скобки при смешивании AND и OR',
-              text: 'Оператор `AND` имеет более высокий приоритет, чем `OR`. Всегда группируйте условия скобками явно: `WHERE is_active = 1 AND (role = \'админ\' OR balance > 1000)`.'
-            },
-            {
-              title: 'Сравнение с NULL через оператор =',
-              text: 'Выражение `WHERE phone = NULL` всегда возвращает пустой результат. Для проверки на отсутствие значения используйте `IS NULL` или `IS NOT NULL`.'
-            }
-          ],
-          extras: [
-            {
-              title: 'Добавление FOREIGN KEY в уже существующую таблицу',
-              text: 'Если таблицу создали без внешнего ключа, его можно добавить позже командой `ALTER TABLE orders ADD CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT ON UPDATE CASCADE;`.'
-            },
-            {
-              title: 'Режим ON DELETE SET NULL',
-              text: 'Удобен, когда при удалении родительской записи (например, категории) дочерние записи нужно сохранить — ссылка просто станет `NULL`. Важно, чтобы столбец внешнего ключа допускал `NULL`.'
-            },
-            {
-              title: 'Постраничная навигация (пагинация)',
-              text: 'Связка `LIMIT 10 OFFSET 20` позволяет пропустить первые 20 строк и вернуть следующие 10 — базовый приём для вывода страниц каталога.'
-            }
-          ]
-        }
-      },
-      {
-        id: 'db-3',
-        categoryId: 'db',
-        category: 'БД',
-        num: '03',
-        title: 'Урок 3 - Виды JOIN, Group By, Having, и агрегатные функции',
-        tags: ['MySQL', 'JOIN', 'GROUP BY'],
-        vk: 'https://vkvideo.ru/video-114116191_456239029?list=ln-ZRf8puALHZqePnetZ0',
-        yt: 'https://youtu.be/zITIVDdXcYA',
-        notes: {
-          dbContext: 'online_shop (таблицы users и orders)',
-          theory: [
-            {
-              type: 'paragraph',
-              text: 'Табличные псевдонимы (`FROM users u LEFT JOIN orders o`) сокращают длинные запросы и делают обращение к одноимённым столбцам вроде `id` однозначным и читаемым.'
-            },
-            {
-              type: 'subheading',
-              text: 'Сравнение всех видов JOIN'
-            },
-            {
-              type: 'table',
-              headers: ['Вид JOIN', 'Что возвращает', 'Типичный сценарий'],
-              rows: [
-                ['`INNER JOIN` (`JOIN`)', 'Только совпавшие пары строк из обеих таблиц', 'Список заказов вместе с данными покупателей'],
-                ['`LEFT JOIN`', 'Все строки левой таблицы + совпадения справа (иначе `NULL`)', 'Все пользователи, включая тех, кто ещё не делал заказов'],
-                ['`RIGHT JOIN`', 'Все строки правой таблицы + совпадения слева', 'Используется редко — обычно таблицы меняют местами и пишут `LEFT JOIN`'],
-                ['`CROSS JOIN`', 'Декартово произведение (каждая × каждая, без `ON`)', 'Генерация комбинаций: размер × цвет, тариф × период'],
-                ['`FULL OUTER JOIN`', 'Все совпадения + одиночные строки слева и справа', 'В MySQL нет отдельного ключевого слова — эмулируется через `LEFT JOIN ... UNION RIGHT JOIN ...`']
-              ]
-            },
-            {
-              type: 'subheading',
-              text: 'Агрегатные функции, GROUP BY и HAVING'
-            },
-            {
-              type: 'list',
-              items: [
-                '**Агрегатные функции** сворачивают набор строк в одно значение: `COUNT(*)` (все строки), `COUNT(col)` (не-`NULL` значения), `SUM`, `AVG`, `MIN`, `MAX`, `GROUP_CONCAT` (склейка значений группы в одну строку). Все агрегаты, кроме `COUNT(*)`, игнорируют `NULL`.',
-                '**`GROUP BY`** разбивает выборку на группы и считает агрегаты отдельно для каждой группы. В строгом режиме MySQL (`ONLY_FULL_GROUP_BY`) все неагрегированные колонки из `SELECT` обязаны присутствовать в `GROUP BY`.',
-                '**`COALESCE(значение, 0)`** подставляет `0` вместо `NULL` — незаменимо в отчётах после `LEFT JOIN`.',
-                '**`WHERE` против `HAVING`:** `WHERE` фильтрует отдельные строки **до** группировки, а `HAVING` фильтрует уже готовые группы и результаты агрегатных функций **после** группировки.',
-                '**Порядок написания запроса:** `SELECT` → `FROM / JOIN` → `WHERE` → `GROUP BY` → `HAVING` → `ORDER BY` → `LIMIT`.'
-              ]
-            }
-          ],
-          examples: [
-            {
-              title: 'Статистика по каждому пользователю (LEFT JOIN + GROUP BY + HAVING)',
-              lang: 'MySQL',
-              code: 'SELECT\n    u.id,\n    u.full_name,\n    COUNT(o.id) AS orders_count,\n    COALESCE(SUM(o.total_amount), 0) AS total_spent,\n    MAX(o.total_amount) AS max_order_amount\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id\nGROUP BY u.id, u.full_name\nHAVING total_spent >= 1000\nORDER BY total_spent DESC;'
-            },
-            {
-              title: 'Общие сводные показатели по таблице orders',
-              lang: 'MySQL',
-              code: 'SELECT\n    COUNT(*) AS order_count,\n    COUNT(user_id) AS linked_orders,\n    SUM(total_amount) AS revenue_sum,\n    AVG(total_amount) AS avg_check,\n    MIN(total_amount) AS min_order,\n    MAX(total_amount) AS max_order\nFROM orders;'
-            },
-            {
-              title: 'Поиск пользователей без заказов (Anti-Join) и эмуляция FULL OUTER JOIN',
-              lang: 'MySQL',
-              code: 'SELECT u.id, u.full_name, o.id AS order_id\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id\nWHERE o.id IS NULL;\n\nSELECT u.id AS user_id, o.id AS order_id\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id\nUNION\nSELECT u.id AS user_id, o.id AS order_id\nFROM users u\nRIGHT JOIN orders o ON u.id = o.user_id;'
-            }
-          ],
-          mistakes: [
-            {
-              title: 'COUNT(*) вместо COUNT(o.id) при LEFT JOIN',
-              text: 'У пользователя без заказов `COUNT(*)` вернёт `1`, так как строка пользователя присутствует, а поля заказа равны `NULL`. Чтобы получить честный `0`, считайте по ID правой таблицы: `COUNT(o.id)`.'
-            },
-            {
-              title: 'Фильтрация агрегатных функций внутри WHERE',
-              text: 'Запись `WHERE SUM(total_amount) > 1000` вызовет синтаксическую ошибку, потому что на этапе `WHERE` группировка ещё не выполнена. Переносите такие проверки в `HAVING`.'
-            },
-            {
-              title: 'Условие по правой таблице в WHERE после LEFT JOIN',
-              text: 'Условие `LEFT JOIN orders o ... WHERE o.total_amount > 500` отсеет всех пользователей без заказов (где поля `o.*` равны `NULL`), превратив `LEFT JOIN` в `INNER JOIN`. Переносите фильтр правой таблицы в `ON`.'
-            }
-          ],
-          extras: [
-            {
-              title: 'Реальный порядок выполнения SQL-запроса',
-              text: 'СУБД исполняет блоки в порядке: `FROM/JOIN` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY` → `LIMIT`. Поэтому в `WHERE` нельзя ссылаться на псевдоним столбца из `SELECT`, а в `ORDER BY` — можно.'
-            },
-            {
-              title: 'Паттерн Anti-Join',
-              text: 'Конструкция `LEFT JOIN ... WHERE o.id IS NULL` — один из самых быстрых и наглядных способов найти сущности без связей: клиентов без покупок или товары без продаж.'
-            },
-            {
-              title: 'Сбор списка значений в ячейку через GROUP_CONCAT',
-              text: 'Выражение `GROUP_CONCAT(o.id ORDER BY o.id SEPARATOR \', \')` позволяет вывести все ID заказов каждого клиента в одной строке отчёта.'
-            }
-          ]
-        }
-      },
-      {
-        id: 'db-4',
-        categoryId: 'db',
-        category: 'БД',
-        num: '04',
-        title: 'Урок 4 - Concat, Round, Between, работа с данными и датами',
-        tags: ['MySQL', 'Dates', 'CASE'],
-        vk: 'https://vkvideo.ru/video-114116191_456239030?list=ln-0KCdw4zfl6VxTdx509',
-        yt: 'https://youtu.be/x69rjh2l3xU',
-        notes: {
-          dbContext: 'online_shop (таблицы users и orders)',
-          theory: [
-            {
-              type: 'list',
-              items: [
-                '**Строковые функции:** `CONCAT(a, b, ...)` склеивает строки в одну (если хотя бы один аргумент равен `NULL`, весь результат станет `NULL` — страхуйтесь через `COALESCE`). Функции `LOWER()` и `UPPER()` приводят текст к нижнему и верхнему регистру.',
-                '**Округление чисел:** `ROUND(число, N)` округляет до N знаков после запятой; `ROUND(число)` без второго параметра — до ближайшего целого.',
-                '**Работа с датами и интервалами:** `NOW()` и `CURRENT_TIMESTAMP` возвращают текущую дату со временем, `CURDATE()` — только текущую дату. Функции `DATE_SUB(дата, INTERVAL 30 DAY)` и `DATE_ADD(...)` сдвигают дату назад или вперёд.',
-                '**Диапазоны `BETWEEN a AND b`:** проверяет попадание значения в отрезок **включая обе границы** (`>= a AND <= b`). Для обратной проверки используется `NOT BETWEEN`.',
-                '**Условная логика `CASE`:** поисковый вариант `CASE WHEN условие THEN ... ELSE ... END` подходит для диапазонов и составных условий; краткий вариант `CASE поле WHEN значение THEN ... ELSE ... END` — для точного сравнения одной колонки.',
-                '**Вложенные запросы (подзапросы):** списочные с `IN` / `NOT IN` и `DISTINCT` (убирает дубликаты) фильтруют строки по списку ID из другой таблицы; скалярные возвращают ровно одно значение (например, среднее или максимум) для сравнения в `WHERE`.'
-              ]
-            }
-          ],
-          examples: [
-            {
-              title: 'Форматирование строк (CONCAT, UPPER, LOWER) и округление (ROUND)',
-              lang: 'MySQL',
-              code: 'SELECT\n    id,\n    CONCAT(full_name, \' (\', UPPER(role), \')\') AS user_label,\n    LOWER(email) AS normalized_email\nFROM users;\n\nSELECT\n    ROUND(AVG(total_amount), 2) AS avg_order_rounded,\n    ROUND(AVG(total_amount)) AS avg_order_int\nFROM orders;'
-            },
-            {
-              title: 'Работа с датами (DATE_SUB) и диапазонами (BETWEEN)',
-              lang: 'MySQL',
-              code: 'SELECT id, user_id, total_amount, created_at\nFROM orders\nWHERE created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY);\n\nSELECT id, full_name, age, balance\nFROM users\nWHERE age BETWEEN 20 AND 35;'
-            },
-            {
-              title: 'Условная логика CASE (поисковый и краткий синтаксис)',
-              lang: 'MySQL',
-              code: 'SELECT\n    id,\n    full_name,\n    balance,\n    CASE\n        WHEN balance >= 8000 THEN \'VIP баланс\'\n        WHEN balance >= 1000 THEN \'Средний баланс\'\n        ELSE \'Низкий баланс\'\n    END AS balance_segment,\n    CASE role\n        WHEN \'админ\' THEN \'Полный доступ\'\n        WHEN \'менеджер\' THEN \'Работа с заказами\'\n        ELSE \'Базовый доступ\'\n    END AS access_level\nFROM users;'
-            },
-            {
-              title: 'Вложенные запросы: списочный (IN + DISTINCT) и скалярный',
-              lang: 'MySQL',
-              code: 'SELECT id, full_name, email\nFROM users\nWHERE id IN (SELECT DISTINCT user_id FROM orders);\n\nSELECT id, user_id, total_amount\nFROM orders\nWHERE total_amount > (SELECT AVG(total_amount) FROM orders);'
-            }
-          ],
-          mistakes: [
-            {
-              title: 'Потеря вечерних записей при BETWEEN по DATETIME',
-              text: 'Строку `\'2026-11-15\'` MySQL трактует как `\'2026-11-15 00:00:00\'`, поэтому заказы днём и вечером 15-го числа не попадут в выборку. Используйте `DATE(created_at) BETWEEN ...` или полуоткрытый интервал `created_at >= \'2026-10-01\' AND created_at < \'2026-11-16\'`.'
-            },
-            {
-              title: 'Неверный порядок веток в CASE',
-              text: 'MySQL останавливается на первом совпавшем `WHEN`. Если написать `WHEN balance >= 1000` раньше `WHEN balance >= 8000`, все VIP-клиенты ошибочно попадут в «Средний баланс».'
-            },
-            {
-              title: 'Ловушка NOT IN при наличии NULL',
-              text: 'Если подзапрос внутри `NOT IN (...)` вернёт хотя бы один `NULL`, внешний запрос вернёт 0 строк. Всегда добавляйте `WHERE col IS NOT NULL` внутри подзапроса.'
-            },
-            {
-              title: 'NULL внутри CONCAT обнуляет всю строку',
-              text: 'Если в `CONCAT(first_name, \' \', middle_name)` отчество равно `NULL`, результатом станет `NULL`, а не имя без отчества.'
-            }
-          ],
-          extras: [
-            {
-              title: 'Функция CONCAT_WS для безопасной склейки',
-              text: '`CONCAT_WS(\' \', last_name, first_name, middle_name)` соединяет строки через заданный разделитель и автоматически пропускает `NULL`, не обнуляя весь результат.'
-            },
-            {
-              title: 'Сохранение работы индексов при фильтрации дат',
-              text: 'Вызов функции `DATE(created_at) BETWEEN ...` мешает MySQL использовать индекс по столбцу `created_at`. На больших таблицах быстрее писать `created_at >= \'2026-10-01 00:00:00\' AND created_at < \'2026-11-16 00:00:00\'`.'
-            },
-            {
-              title: 'Всегда указывайте ветку ELSE в CASE',
-              text: 'Если опустить `ELSE`, для всех строк, не подошедших ни под одно условие `WHEN`, MySQL вернёт `NULL`.'
-            }
-          ]
-        }
-      },
-      {
-        id: 'db-5',
-        categoryId: 'db',
-        category: 'БД',
-        num: '05',
-        title: 'Урок 5 - Временные таблицы, CTE (WITH) и ветвления IF / ELSE',
-        tags: ['MySQL', 'CTE', 'IF/ELSE'],
-        vk: 'https://vkvideo.ru/video-114116191_456239031?list=ln-rKoiF5jQrHN6BZBXE1',
-        yt: 'https://youtu.be/NIEGKHxDQyI',
-        notes: {
-          dbContext: 'online_shop (таблицы users и orders)',
-          theory: [
-            {
-              type: 'list',
-              items: [
-                '**Временные таблицы (`CREATE TEMPORARY TABLE`):** хранят промежуточный результат в рамках **текущей сессии**. Удаляются автоматически при закрытии подключения, видны только вашему соединению и не отображаются в дереве таблиц слева. Хорошая практика — предварять создание строкой `DROP TEMPORARY TABLE IF EXISTS`.',
-                '**Общие табличные выражения — CTE (`WITH ... AS`, MySQL 8.0+):** именованный временный набор данных, живущий ровно на время выполнения **одного запроса**. Можно объявлять сразу несколько CTE подряд через запятую, и каждый следующий может ссылаться на предыдущий.'
-              ]
-            },
-            {
-              type: 'subheading',
-              text: 'Что выбрать: CTE или временную таблицу?'
-            },
-            {
-              type: 'table',
-              headers: ['Критерий', 'CTE (WITH)', 'Временная таблица (TEMPORARY TABLE)'],
-              rows: [
-                ['Срок жизни', 'Один SQL-запрос', 'Вся сессия (до закрытия или `DROP`)'],
-                ['Зачем нужна', 'Разбить сложный запрос на читаемые шаги и не дублировать подзапросы', 'Переиспользовать результат в нескольких запросах, обновлять его (`UPDATE`), вешать индексы'],
-                ['Повторное обращение в 1 запросе', 'Да, сколько угодно раз', 'Ограничение MySQL: нельзя открыть дважды в одном запросе']
-              ]
-            },
-            {
-              type: 'subheading',
-              text: 'Два вида ветвлений IF и DELIMITER'
-            },
-            {
-              type: 'list',
-              items: [
-                '**Функция `IF(условие, истина, ложь)`:** компактная замена `CASE` для одного условия. Работает прямо в `SELECT` и внутри агрегатов, например `COUNT(IF(...))`.',
-                '**Блок `IF ... THEN ... ELSEIF ... THEN ... ELSE ... END IF;`:** полноценная управляющая конструкция, которая работает **только** внутри хранимых процедур, функций и триггеров.',
-                '**`DELIMITER //`:** временно меняет разделитель команд, чтобы MySQL не оборвал создание процедуры на внутренних `;`. В конце скрипта обязательно возвращаем `DELIMITER ;`.'
-              ]
-            }
-          ],
-          examples: [
-            {
-              title: 'Временная таблица для многошаговых расчётов',
-              lang: 'MySQL',
-              code: 'DROP TEMPORARY TABLE IF EXISTS temp_user_stats;\n\nCREATE TEMPORARY TABLE temp_user_stats AS\nSELECT\n    u.id AS user_id,\n    u.full_name,\n    COUNT(o.id) AS orders_count,\n    COALESCE(SUM(o.total_amount), 0) AS total_spent\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id\nGROUP BY u.id, u.full_name;\n\nSELECT * FROM temp_user_stats\nWHERE total_spent > 1000\nORDER BY total_spent DESC;'
-            },
-            {
-              title: 'Цепочка CTE (пользователи с тратами выше среднего)',
-              lang: 'MySQL',
-              code: 'WITH user_totals AS (\n    SELECT user_id, SUM(total_amount) AS total_spent\n    FROM orders\n    GROUP BY user_id\n),\navg_stats AS (\n    SELECT AVG(total_spent) AS avg_spent\n    FROM user_totals\n)\nSELECT\n    u.full_name,\n    ut.total_spent,\n    ROUND(a.avg_spent, 2) AS average_all\nFROM users u\nJOIN user_totals ut ON u.id = ut.user_id\nCROSS JOIN avg_stats a\nWHERE ut.total_spent > a.avg_spent;'
-            },
-            {
-              title: 'Функция IF() в SELECT и условный подсчёт',
-              lang: 'MySQL',
-              code: 'SELECT\n    COUNT(IF(is_active = 1, 1, NULL)) AS active_users,\n    COUNT(IF(is_active = 0, 1, NULL)) AS inactive_users\nFROM users;'
-            },
-            {
-              title: 'Блок IF / ELSEIF / ELSE внутри хранимой процедуры',
-              lang: 'MySQL',
-              code: 'DELIMITER //\n\nDROP PROCEDURE IF EXISTS charge_user_balance //\n\nCREATE PROCEDURE charge_user_balance(\n    IN p_user_id INT,\n    IN p_amount DECIMAL(10, 2)\n)\nBEGIN\n    DECLARE v_current_bal DECIMAL(10, 2);\n\n    SELECT balance INTO v_current_bal\n    FROM users\n    WHERE id = p_user_id;\n\n    IF v_current_bal IS NULL THEN\n        SELECT \'Ошибка: пользователь не найден\' AS result_message;\n    ELSEIF v_current_bal >= p_amount THEN\n        UPDATE users\n        SET balance = balance - p_amount\n        WHERE id = p_user_id;\n        SELECT \'Успешно: средства списаны\' AS result_message;\n    ELSE\n        SELECT \'Ошибка: недостаточно средств на балансе\' AS result_message;\n    END IF;\nEND //\n\nDELIMITER ;\n\nCALL charge_user_balance(1, 100.00);'
-            }
-          ],
-          mistakes: [
-            {
-              title: 'Попытка написать IF ... THEN ... END IF в обычном SELECT',
-              text: 'Управляющий блок `IF / ELSE` допустим только внутри процедур, функций и триггеров. В обычном `SELECT` используйте функцию `IF(условие, a, b)` или `CASE`.'
-            },
-            {
-              title: 'Повторный запуск CREATE TEMPORARY TABLE без DROP',
-              text: 'В рамках той же сессии повторное создание таблицы с тем же именем выдаст ошибку `Table already exists`. Всегда ставьте перед ним `DROP TEMPORARY TABLE IF EXISTS`.'
-            },
-            {
-              title: 'Ошибка «Can\'t reopen table» у временных таблиц',
-              text: 'В MySQL нельзя обратиться к одной временной таблице дважды в рамках одного запроса (например, сравнить значения со средним по ней же). Для таких задач используйте CTE (`WITH`).'
-            },
-            {
-              title: 'Совпадение имён параметров процедуры и столбцов таблицы',
-              text: 'Если назвать входной параметр `id` вместо `p_user_id`, условие `WHERE id = id` станет всегда истинным и спишет деньги со счетов всех пользователей. Всегда добавляйте префиксы `p_` (параметр) и `v_` (локальная переменная).'
-            }
-          ],
-          extras: [
-            {
-              title: 'Защита от гонки при списании средств',
-              text: 'В реальных проектах процедуру `charge_user_balance` оборачивают в транзакцию (`START TRANSACTION ... COMMIT`) с блокировкой строки `SELECT balance INTO v_current_bal FROM users WHERE id = p_user_id FOR UPDATE;`, чтобы два одновременных запроса не увели баланс в минус.'
-            },
-            {
-              title: 'Валидация суммы списания',
-              text: 'В рабочем коде обязательно добавляйте проверку `IF p_amount <= 0`, иначе передача отрицательной суммы приведёт к накрутке баланса вместо списания.'
-            }
-          ]
-        }
-      },
-      {
-        id: 'db-6',
-        categoryId: 'db',
-        category: 'БД',
-        num: '06',
-        title: 'Урок 6 - Хранимые процедуры и триггеры',
-        tags: ['MySQL', 'Procedures', 'Triggers'],
-        vk: 'https://vkvideo.ru/video-114116191_456239032?list=ln-AzzZ7teRSpr52Ref6q',
-        yt: 'https://youtu.be/xtuGAz6iA9o',
-        notes: {
-          dbContext: 'online_shop (таблицы users, orders и balance_logs)',
-          theory: [
-            {
-              type: 'paragraph',
-              text: '**Хранимая процедура (`CREATE PROCEDURE`)** — это сохранённый на сервере MySQL именованный набор SQL-команд, вызываемый одной командой `CALL`. Позволяет инкапсулировать повторяющуюся логику и сократить количество сетевых запросов к БД.'
-            },
-            {
-              type: 'subheading',
-              text: 'Типы параметров хранимых процедур'
-            },
-            {
-              type: 'table',
-              headers: ['Тип', 'Направление', 'Как используется'],
-              rows: [
-                ['`IN`', 'Внутрь процедуры (по умолчанию)', 'Передаём входное значение (например, ID пользователя)'],
-                ['`OUT`', 'Наружу из процедуры', 'Процедура записывает результат в переданную сессионную переменную `@var`'],
-                ['`INOUT`', 'Внутрь и наружу', 'Передаём переменную `@var`, процедура изменяет её значение и возвращает обновлённым']
-              ]
-            },
-            {
-              type: 'list',
-              items: [
-                '**Управление процедурами:** просмотр списка — `SHOW PROCEDURE STATUS WHERE Db = \'online_shop\';`, удаление — `DROP PROCEDURE IF EXISTS имя;`.',
-                '**Триггеры (`CREATE TRIGGER`):** код, который запускается **автоматически** для каждой затронутой строки (`FOR EACH ROW`) при событии `INSERT`, `UPDATE` или `DELETE`.',
-                '**Момент срабатывания:** `BEFORE` выполняется до записи в таблицу (валидация, отмена через `SIGNAL SQLSTATE \'45000\'`, нормализация полей); `AFTER` выполняется после изменения данных (аудит, логирование, обновление смежных таблиц).'
-              ]
-            },
-            {
-              type: 'subheading',
-              text: 'Доступность псевдообъектов NEW и OLD в триггерах'
-            },
-            {
-              type: 'table',
-              headers: ['Событие', 'OLD (до изменения)', 'NEW (после изменения)'],
-              rows: [
-                ['`INSERT`', 'Нет', 'Да (вставляемая строка)'],
-                ['`UPDATE`', 'Да (старая версия строки)', 'Да (новая версия строки)'],
-                ['`DELETE`', 'Да (удаляемая строка)', 'Нет']
-              ]
-            },
-            {
-              type: 'list',
-              items: [
-                '**Управление триггерами:** `SHOW TRIGGERS;` и `DROP TRIGGER IF EXISTS имя;`.',
-                '**Правило архитектуры:** не перегружайте таблицы множеством сложных триггеров — они скрыты от кода приложения и сильно усложняют отладку. Применяйте их точечно для аудита и базовых инвариантов.'
-              ]
-            }
-          ],
-          examples: [
-            {
-              title: 'Хранимая процедура с IN и OUT параметрами',
-              lang: 'MySQL',
-              code: 'DELIMITER //\n\nDROP PROCEDURE IF EXISTS get_user_order_stats //\n\nCREATE PROCEDURE get_user_order_stats(\n    IN p_user_id INT,\n    OUT p_orders_count INT,\n    OUT p_total_spent DECIMAL(10, 2)\n)\nBEGIN\n    SELECT\n        COUNT(id),\n        COALESCE(SUM(total_amount), 0)\n    INTO p_orders_count, p_total_spent\n    FROM orders\n    WHERE user_id = p_user_id;\nEND //\n\nDELIMITER ;\n\nCALL get_user_order_stats(1, @orders_cnt, @spent_sum);\nSELECT @orders_cnt AS orders_count, @spent_sum AS total_spent;'
-            },
-            {
-              title: 'Триггер BEFORE INSERT (нормализация email и запрет отрицательного баланса)',
-              lang: 'MySQL',
-              code: 'DELIMITER //\n\nDROP TRIGGER IF EXISTS trg_users_before_insert //\n\nCREATE TRIGGER trg_users_before_insert\nBEFORE INSERT ON users\nFOR EACH ROW\nBEGIN\n    SET NEW.email = LOWER(NEW.email);\n\n    IF NEW.balance < 0 THEN\n        SIGNAL SQLSTATE \'45000\'\n        SET MESSAGE_TEXT = \'Ошибка: баланс не может быть отрицательным\';\n    END IF;\nEND //\n\nDELIMITER ;'
-            },
-            {
-              title: 'Таблица аудита и триггер AFTER UPDATE (логирование смены баланса)',
-              lang: 'MySQL',
-              code: 'CREATE TABLE IF NOT EXISTS balance_logs (\n    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,\n    user_id INT UNSIGNED NOT NULL,\n    old_balance DECIMAL(10, 2) NOT NULL,\n    new_balance DECIMAL(10, 2) NOT NULL,\n    changed_at DATETIME DEFAULT CURRENT_TIMESTAMP\n);\n\nDELIMITER //\n\nDROP TRIGGER IF EXISTS trg_users_after_update //\n\nCREATE TRIGGER trg_users_after_update\nAFTER UPDATE ON users\nFOR EACH ROW\nBEGIN\n    IF OLD.balance <> NEW.balance THEN\n        INSERT INTO balance_logs (user_id, old_balance, new_balance)\n        VALUES (NEW.id, OLD.balance, NEW.balance);\n    END IF;\nEND //\n\nDELIMITER ;'
-            },
-            {
-              title: 'Дополнение — пример параметра INOUT (применение скидки к цене)',
-              lang: 'MySQL',
-              code: 'DELIMITER //\n\nDROP PROCEDURE IF EXISTS apply_discount //\n\nCREATE PROCEDURE apply_discount(\n    INOUT p_price DECIMAL(10, 2),\n    IN p_percent INT\n)\nBEGIN\n    SET p_price = ROUND(p_price * (100 - p_percent) / 100, 2);\nEND //\n\nDELIMITER ;\n\nSET @price = 2500.00;\nCALL apply_discount(@price, 15);\nSELECT @price AS discounted_price;'
-            }
-          ],
-          mistakes: [
-            {
-              title: 'Попытка изменить NEW.поле в AFTER-триггере',
-              text: 'Модифицировать вставляемые или обновляемые значения через `SET NEW.поле = ...` можно только в `BEFORE`-триггере. В `AFTER` строка уже записана в таблицу, и MySQL вернёт ошибку.'
-            },
-            {
-              title: 'Чтение NEW.id в BEFORE INSERT при AUTO_INCREMENT',
-              text: 'До фактической вставки строки автоинкремент ещё не присвоен (в `NEW.id` находится `0`). Если нужен реальный `id` для записи в таблицу аудита — используйте `AFTER INSERT`.'
-            },
-            {
-              title: 'Забытый возврат DELIMITER ;',
-              text: 'Если после создания процедуры или триггера не вернуть разделитель обратно командой `DELIMITER ;`, обычные запросы с точкой с запятой перестанут выполняться в текущей вкладке.'
-            },
-            {
-              title: 'Сравнение OLD.col <> NEW.col для nullable-полей',
-              text: 'Если одно из значений равно `NULL`, оператор `<>` вернёт `NULL` (ложь), и условие внутри `IF` не сработает, пропустив реальное изменение.'
-            }
-          ],
-          extras: [
-            {
-              title: 'NULL-безопасное сравнение в триггерах',
-              text: 'Для столбцов, допускающих `NULL`, проверяйте изменение значения через оператор `<=>`: `IF NOT (OLD.phone <=> NEW.phone) THEN ...`.'
-            },
-            {
-              title: 'Запрет на изменение той же таблицы из триггера',
-              text: 'Внутри триггера на таблице `users` нельзя выполнить `UPDATE users` — MySQL заблокирует такой запрос, защищая сервер от бесконечной рекурсии.'
-            },
-            {
-              title: 'Передача переменной в INOUT-параметр',
-              text: 'При вызове процедуры с `INOUT` (как в примере `apply_discount`) нельзя передать литерал вроде `2500.00` напрямую — необходимо предварительно записать значение в сессионную переменную `@price`.'
-            }
-          ]
-        }
-      },
-      {
-        id: 'd24-1',
-        categoryId: 'demo2024',
-        category: 'Демка 2024',
-        num: '01',
-        title: 'Урок 1 - Импортирование данных в бд и подключение entity framework',
-        tags: ['EF Core', 'WPF', 'SQL'],
-        vk: 'https://vkvideo.ru/video-114116191_456239018?list=ln-x2fZD60Dl7guktC9QK',
-        yt: 'https://youtu.be/8orWiTpKhS8',
-        summary: [
-          'Подготовка и импорт исходных таблиц задания в SQL Server.',
-          'Проверка первичных и внешних ключей перед генерацией модели.',
-          'Подключение Entity Framework к проекту WPF и настройка контекста данных.',
-          'Тестовый запрос из C# для проверки связи с базой.'
-        ],
-        codeLang: 'C#',
-        code: 'public partial class DemoEntities : DbContext\n{\n    private static DemoEntities _context;\n\n    public static DemoEntities GetContext()\n    {\n        if (_context == null)\n            _context = new DemoEntities();\n        return _context;\n    }\n}'
-      },
-      {
-        id: 'd24-2',
-        categoryId: 'demo2024',
-        category: 'Демка 2024',
-        num: '02',
-        title: 'Урок 2 - Окно авторизации и регистрации',
-        tags: ['WPF', 'Auth', 'C#'],
-        vk: 'https://vkvideo.ru/video-114116191_456239019?list=ln-2dbT3vXUTLBrB4TYiv',
-        yt: 'https://youtu.be/iCn8pqHA4nw',
-        summary: [
-          'Вёрстка окна входа и регистрации на XAML с PasswordBox.',
-          'Проверка логина и пароля через контекст Entity Framework.',
-          'Валидация пустых полей и проверка уникальности логина при регистрации.',
-          'Переход на главное окно с передачей данных авторизованного пользователя.'
-        ],
-        codeLang: 'C#',
-        code: 'var user = DemoEntities.GetContext().Users\n    .FirstOrDefault(u => u.Login == LoginBox.Text.Trim()\n                      && u.Password == PassBox.Password);\n\nif (user == null)\n{\n    MessageBox.Show("Неверный логин или пароль");\n    return;\n}\n\nnew MainWindow(user).Show();\nClose();'
-      },
-      {
-        id: 'd24-3',
-        categoryId: 'demo2024',
-        category: 'Демка 2024',
-        num: '03',
-        title: 'Урок 3 - Просмотр товаров и гостевой режим',
-        tags: ['WPF', 'XAML', 'UI'],
-        vk: 'https://vkvideo.ru/video-114116191_456239020?list=ln-d2ZT2eYJtBctxwPBFl',
-        yt: 'https://youtu.be/s86QSmiGZjw',
-        summary: [
-          'Отображение каталога товаров в ListView с кастомным шаблоном карточки (DataTemplate).',
-          'Вывод заглушки, если у товара отсутствует фотография.',
-          'Реализация гостевого входа без авторизации с ограниченными правами.',
-          'Отображение ФИО текущего пользователя или статуса «Гость» в шапке.'
-        ],
-        codeLang: 'XAML',
-        code: '<ListView x:Name="ProductsList" HorizontalContentAlignment="Stretch">\n    <ListView.ItemTemplate>\n        <DataTemplate>\n            <Border BorderBrush="#D0D7D2" BorderThickness="1" Padding="12" Margin="0,0,0,8">\n                <StackPanel>\n                    <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="15" />\n                    <TextBlock Text="{Binding Price, StringFormat={}{0:N2} руб.}" />\n                </StackPanel>\n            </Border>\n        </DataTemplate>\n    </ListView.ItemTemplate>\n</ListView>'
-      },
-      {
-        id: 'd24-4',
-        categoryId: 'demo2024',
-        category: 'Демка 2024',
-        num: '04',
-        title: 'Урок 4 - Создание CAPTCHA и реализация поиска по товарам',
-        tags: ['CAPTCHA', 'WPF', 'Search'],
-        vk: 'https://vkvideo.ru/video-114116191_456239021?list=ln-BLk0XEhmZxp2NymGaL',
-        yt: 'https://youtu.be/xpqdIcFcWWs',
-        summary: [
-          'Генерация графической CAPTCHA с шумом и случайными символами после неудачного входа.',
-          'Таймер блокировки кнопки входа при неверном вводе CAPTCHA.',
-          'Живой поиск по названию и описанию товара без учёта регистра.',
-          'Комбинирование поиска, фильтрации по производителю и сортировки по цене.'
-        ],
-        codeLang: 'C#',
-        code: 'private void UpdateProducts()\n{\n    var query = DemoEntities.GetContext().Products.ToList();\n    string search = SearchBox.Text.Trim().ToLower();\n\n    if (!string.IsNullOrEmpty(search))\n        query = query.Where(p => p.Title.ToLower().Contains(search)).ToList();\n\n    ProductsList.ItemsSource = query;\n}'
-      },
-      {
-        id: 'd24-5',
-        categoryId: 'demo2024',
-        category: 'Демка 2024',
-        num: '05',
-        title: 'Урок 5 - Окно менеджера и администратора, реализация добавления, удаления и изменения товаров',
-        tags: ['WPF', 'CRUD', 'Roles'],
-        vk: 'https://vkvideo.ru/video-114116191_456239022?list=ln-Aik93PkU2H6eiDfdlk',
-        yt: 'https://youtu.be/pdmqGGTUEN4',
-        summary: [
-          'Разграничение интерфейса и прав доступа по ролям: Администратор, Менеджер, Клиент.',
-          'Форма добавления и редактирования товара с проверкой заполнения полей.',
-          'Удаление товара с проверкой наличия связанных заказов.',
-          'Обновление списка товаров сразу после сохранения изменений в базе.'
-        ],
-        codeLang: 'C#',
-        code: 'if (_currentProduct.ProductID == 0)\n    DemoEntities.GetContext().Products.Add(_currentProduct);\n\ntry\n{\n    DemoEntities.GetContext().SaveChanges();\n    MessageBox.Show("Данные успешно сохранены");\n    DialogResult = true;\n}\ncatch (Exception ex)\n{\n    MessageBox.Show(ex.Message);\n}'
-      },
-      {
-        id: 'd26-0',
-        categoryId: 'demo2026',
-        category: 'Демка 2026',
-        num: '00',
-        title: 'Урок 0 - Установка и настройка SSMS и SQL Server',
-        tags: ['SSMS', 'SQL', 'Setup'],
-        vk: 'https://vkvideo.ru/video-114116191_456239023?list=ln-7xM6ihQfHZNPzsaSzX',
-        yt: 'https://youtu.be/56YWuKqDTRA',
-        summary: [
-          'Установка SQL Server Express / Developer и SQL Server Management Studio.',
-          'Настройка режима аутентификации и проверка работы службы SQL Server.',
-          'Первое подключение к локальному экземпляру с параметром Trust server certificate.',
-          'Решение частых проблем при запуске SSMS на чистой системе.'
-        ],
-        codeLang: 'T-SQL',
-        code: 'SELECT\n    @@SERVERNAME AS ServerName,\n    @@VERSION AS SqlVersion,\n    DB_NAME() AS CurrentDatabase;'
-      },
-      {
-        id: 'd26-1',
-        categoryId: 'demo2026',
-        category: 'Демка 2026',
-        num: '01',
-        title: 'Урок 1 - Быстрый импорт JSON файла в БД',
-        tags: ['JSON', 'SQL', 'Import'],
-        vk: 'https://vkvideo.ru/video-114116191_456239024?list=ln-QEcDRBYZF3lJPmiZIs',
-        yt: 'https://youtu.be/4gLs__OyyYA',
-        summary: [
-          'Чтение JSON-файла с диска с помощью OPENROWSET(BULK ..., SINGLE_CLOB).',
-          'Разбор массива объектов через OPENJSON и секцию WITH.',
-          'Корректная обработка кодировки UTF-8 и кириллических полей.',
-          'Вставка разобранных данных в целевую таблицу SQL Server.'
-        ],
-        codeLang: 'T-SQL',
-        code: 'DECLARE @json NVARCHAR(MAX);\nSELECT @json = BulkColumn\nFROM OPENROWSET(BULK \'C:\\Data\\products.json\', SINGLE_CLOB) AS j;\n\nINSERT INTO Products (Article, Title, Price)\nSELECT Article, Title, Price\nFROM OPENJSON(@json)\nWITH (\n    Article NVARCHAR(50) \'$.article\',\n    Title NVARCHAR(200) \'$.title\',\n    Price DECIMAL(10, 2) \'$.price\'\n);'
-      },
-      {
-        id: 'd26-2',
-        categoryId: 'demo2026',
-        category: 'Демка 2026',
-        num: '02',
-        title: 'Урок 2 - Импорт данных в SQL и EntityFramework',
-        tags: ['EF Core', 'SQL', 'Import'],
-        vk: 'https://vkvideo.ru/video-114116191_456239025?list=ln-OvEv4V9yAxALx5dIg3',
-        yt: 'https://youtu.be/49Dh0588img',
-        summary: [
-          'Импорт связанных справочников и основных таблиц в SQL Server.',
-          'Построение диаграммы БД и контроль ссылочной целостности.',
-          'Подключение Entity Framework к подготовленной базе данных.',
-          'Проверка загрузки связанных сущностей через Include.'
-        ],
-        codeLang: 'C#',
-        code: 'using (var db = new AppDbContext())\n{\n    var items = db.Products\n        .Include(p => p.Category)\n        .OrderBy(p => p.Title)\n        .ToList();\n}'
-      },
-      {
-        id: 'd26-3',
-        categoryId: 'demo2026',
-        category: 'Демка 2026',
-        num: '03',
-        title: 'Урок 3 - Создание окна входа и проверка пользователей',
-        tags: ['WPF', 'Auth', 'Roles'],
-        vk: 'https://vkvideo.ru/video-114116191_456239026?list=ln-6CZbbefDEtKWXL35ce',
-        yt: 'https://youtu.be/Ii6EnBHxb0o',
-        summary: [
-          'Проектирование аккуратного окна авторизации на WPF.',
-          'Поиск пользователя в БД с подгрузкой его роли.',
-          'Обработка ошибок ввода и информативные сообщения пользователю.',
-          'Маршрутизация пользователя в нужный интерфейс в зависимости от роли.'
-        ],
-        codeLang: 'C#',
-        code: 'var account = db.Users\n    .Include(u => u.Role)\n    .FirstOrDefault(u => u.Login == login && u.Password == password);\n\nif (account != null)\n{\n    CurrentSession.User = account;\n    new CatalogWindow().Show();\n    Close();\n}'
-      }
-    ];
-
-    const ARTICLES = [
-      {
-        id: 'sql-joins',
-        category: 'MySQL · Шпаргалка',
-        readTime: '4 мин',
-        title: 'Шпаргалка по видам JOIN, GROUP BY и HAVING в MySQL',
-        summary: 'Как не путать INNER и LEFT JOIN, в каком порядке СУБД выполняет запрос и в чём принципиальная разница между WHERE и HAVING.',
-        blocks: [
-          {
-            type: 'paragraph',
-            text: 'СУБД выполняет инструкции не сверху вниз, а в строгом логическом порядке: `FROM / JOIN` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY` → `LIMIT`. Понимание этого порядка сразу снимает большинство ошибок с псевдонимами и агрегатами.'
-          },
-          {
-            type: 'heading',
-            text: '1. Сравнение основных видов JOIN'
-          },
-          {
-            type: 'list',
-            items: [
-              '`INNER JOIN` — возвращает только те строки, у которых есть совпадение в обеих таблицах.',
-              '`LEFT JOIN` — возвращает все строки из левой таблицы и совпадения из правой (если пары нет, справа будет `NULL`).',
-              '`RIGHT JOIN` — зеркальный вариант `LEFT JOIN`, сохраняет все строки правой таблицы.',
-              '`FULL OUTER JOIN` — в MySQL эмулируется через `LEFT JOIN ... UNION RIGHT JOIN ...`.'
-            ]
-          },
-          {
-            type: 'code',
-            lang: 'MySQL',
-            code: 'SELECT\n    u.id,\n    u.full_name,\n    COUNT(o.id) AS orders_count,\n    COALESCE(SUM(o.total_amount), 0) AS total_spent\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id\nGROUP BY u.id, u.full_name\nHAVING total_spent >= 1000\nORDER BY total_spent DESC;'
-          },
-          {
-            type: 'heading',
-            text: '2. Главное отличие WHERE от HAVING'
-          },
-          {
-            type: 'paragraph',
-            text: '`WHERE` отсеивает исходные строки ещё до группировки — в нём нельзя использовать `COUNT()`, `SUM()` или `AVG()`. `HAVING` применяется уже к готовым группам после `GROUP BY` и предназначен именно для фильтрации по агрегатным функциям.'
-          }
-        ]
-      },
-      {
-        id: 'cte-triggers',
-        category: 'MySQL · Продвинутый уровень',
-        readTime: '5 мин',
-        title: 'Временные таблицы, CTE (WITH), процедуры и триггеры — когда что использовать',
-        summary: 'Практическое сравнение инструментов MySQL: что выбрать для сложного отчёта, а что — для автоматизации и аудита внутри базы.',
-        blocks: [
-          {
-            type: 'list',
-            items: [
-              '**CTE (`WITH`)** — живёт только в рамках одного следующего запроса. Идеально для разбиения сложного `SELECT` на читаемые шаги.',
-              '**Временная таблица (`CREATE TEMPORARY TABLE`)** — хранится до закрытия сессии. Выбирайте её, если промежуточный результат нужен в нескольких запросах подряд или требуется добавить индекс.',
-              '**Хранимая процедура (`CREATE PROCEDURE`)** — переиспользуемый сценарий с параметрами `IN`, `OUT`, `INOUT`, вызываемый через `CALL`.',
-              '**Триггер (`CREATE TRIGGER`)** — срабатывает автоматически на `BEFORE`/`AFTER` событиях `INSERT`, `UPDATE`, `DELETE`. Подходит для аудита и простых правил валидации.'
-            ]
-          },
-          {
-            type: 'code',
-            lang: 'MySQL',
-            code: 'DELIMITER //\n\nCREATE TRIGGER trg_users_after_update\nAFTER UPDATE ON users\nFOR EACH ROW\nBEGIN\n    IF OLD.balance <> NEW.balance THEN\n        INSERT INTO balance_logs (user_id, old_balance, new_balance)\n        VALUES (NEW.id, OLD.balance, NEW.balance);\n    END IF;\nEND //\n\nDELIMITER ;'
-          }
-        ]
-      },
-      {
-        id: 'ef-wpf',
-        category: 'Entity Framework · WPF',
-        readTime: '4 мин',
-        title: 'Подключение Entity Framework к SQL Server в WPF',
-        summary: 'Чек-лист перед генерацией Database First, рабочая строка подключения и разбор типовых ошибок при первом запуске.',
-        blocks: [
-          {
-            type: 'paragraph',
-            text: 'Перед подключением модели данных убедитесь, что в каждой таблице SQL Server назначен `Primary Key`. Без первичного ключа Entity Framework либо проигнорирует таблицу, либо откроет её только для чтения.'
-          },
-          {
-            type: 'heading',
-            text: 'Пример строки подключения (EF Core / SQL Server)'
-          },
-          {
-            type: 'code',
-            lang: 'C#',
-            code: 'protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)\n{\n    optionsBuilder.UseSqlServer(\n        "Server=.\\\\SQLEXPRESS;Database=DemoExamDB;Trusted_Connection=True;TrustServerCertificate=True;"\n    );\n}'
-          },
-          {
-            type: 'list',
-            items: [
-              'Если Visual Studio ругается на SSL-сертификат — добавьте `TrustServerCertificate=True`.',
-              'После изменения структуры таблиц в SSMS обновите модель из БД и выполните `Rebuild Solution`.',
-              'Для подгрузки связанных таблиц в EF Core всегда используйте `.Include(x => x.NavigationProp)`.'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'json-csv-import',
-        category: 'SQL Server · Импорт',
-        readTime: '3 мин',
-        title: 'Импорт JSON и CSV в SQL Server (OPENJSON, BULK INSERT и мастер импорта)',
-        summary: 'Быстрые способы перенести исходные файлы задания в таблицы без потери кириллицы и типов данных.',
-        blocks: [
-          {
-            type: 'heading',
-            text: '1. Импорт JSON через OPENJSON'
-          },
-          {
-            type: 'code',
-            lang: 'T-SQL',
-            code: 'DECLARE @json NVARCHAR(MAX);\nSELECT @json = BulkColumn\nFROM OPENROWSET(BULK \'C:\\Exam\\users.json\', SINGLE_CLOB) AS raw;\n\nINSERT INTO Users (Login, Password, RoleID)\nSELECT Login, Password, RoleID\nFROM OPENJSON(@json)\nWITH (\n    Login NVARCHAR(50) \'$.login\',\n    Password NVARCHAR(100) \'$.password\',\n    RoleID INT \'$.roleId\'\n);'
-          },
-          {
-            type: 'heading',
-            text: '2. Импорт CSV через BULK INSERT'
-          },
-          {
-            type: 'code',
-            lang: 'T-SQL',
-            code: 'BULK INSERT Products\nFROM \'C:\\Exam\\products.csv\'\nWITH (\n    FIRSTROW = 2,\n    FIELDTERMINATOR = \';\',\n    ROWTERMINATOR = \'\\n\',\n    CODEPAGE = \'65001\'\n);'
-          },
-          {
-            type: 'paragraph',
-            text: 'Параметр `CODEPAGE = \'65001\'` гарантирует корректное чтение UTF-8. Если файл открыт в Excel, сначала закройте его — иначе SQL Server вернёт ошибку доступа к файлу.'
-          }
-        ]
-      },
-      {
-        id: 'exam-checklist',
-        category: 'Демоэкзамен · Чек-лист',
-        readTime: '4 мин',
-        title: 'Чек-лист перед сдачей Демонстрационного экзамена',
-        summary: 'Финальная проверка всех модулей за 15 минут до конца экзамена: БД, роли, поиск, CRUD и CAPTCHA.',
-        blocks: [
-          {
-            type: 'list',
-            items: [
-              '**База данных:** все таблицы в 3НФ, настроены `Primary Key` и `Foreign Key`, сохранена ER-диаграмма и SQL-скрипт создания БД.',
-              '**Авторизация и роли:** проверен вход под Администратором, Менеджером, Клиентом и в режиме Гостя; есть кнопка выхода на окно авторизации.',
-              '**CAPTCHA:** появляется после первой неудачной попытки входа, корректно обновляется и блокирует вход на заданное время при ошибке.',
-              '**Каталог:** работают поиск без учёта регистра, фильтрация и сортировка одновременно; для товаров без фото отображается заглушка.',
-              '**CRUD:** добавление, редактирование и удаление работают без вылетов; нельзя удалить товар, который присутствует в заказах.',
-              '**Чистота:** нет жёстких абсолютных путей к картинкам вида `C:\\Users\\Student\\Desktop\\...`, проект собирается без ошибок.'
-            ]
-          }
-        ]
-      }
-    ];
-
-    const TIPS = [
-      {
-        id: 'tip-connect',
-        tag: 'SQL Server',
-        question: 'Ошибка подключения к SQL Server / Trusted Connection или ошибка SSL-сертификата',
-        answer: 'Проверьте имя локального сервера (.\\SQLEXPRESS, localhost или (localdb)\\MSSQLLocalDB) и убедитесь, что служба SQL Server запущена в services.msc. В SSMS отметьте галочку Trust server certificate, а в строке подключения C# обязательно добавьте TrustServerCertificate=True.',
-        code: 'Server=.\\SQLEXPRESS;Database=DemoDB;Trusted_Connection=True;TrustServerCertificate=True;'
-      },
-      {
-        id: 'tip-fk-delete',
-        tag: 'FOREIGN KEY',
-        question: 'СУБД не даёт удалить запись из таблицы из-за конфликта FOREIGN KEY',
-        answer: 'Это нормальное поведение ссылочной целостности (ON DELETE RESTRICT): на удаляемую строку ссылается запись в дочерней таблице (например, заказ ссылается на пользователя или товар). Сначала проверьте наличие связей в коде и покажите понятное сообщение, либо удаляйте дочерние записи перед родительской.',
-        code: 'if (db.OrderItems.Any(o => o.ProductID == product.ProductID))\n{\n    MessageBox.Show("Нельзя удалить товар, который есть в заказах.");\n    return;\n}'
-      },
-      {
-        id: 'tip-fk-3780',
-        tag: 'MySQL',
-        question: 'Ошибка Error 3780 при создании FOREIGN KEY в MySQL',
-        answer: 'В MySQL типы данных первичного и внешнего ключей должны совпадать полностью, включая модификатор UNSIGNED. Если users.id объявлен как INT UNSIGNED, то orders.user_id тоже обязан быть INT UNSIGNED.',
-        code: 'user_id INT UNSIGNED NOT NULL,\nCONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users(id)'
-      },
-      {
-        id: 'tip-nvarchar',
-        tag: 'Кодировка',
-        question: 'Вместо русских букв в базе сохраняются знаки вопроса «????»',
-        answer: 'В MySQL создавайте базу с CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci. В MS SQL Server используйте типы NVARCHAR / NCHAR вместо VARCHAR / CHAR и ставьте префикс N перед кириллическими строками.',
-        code: 'CREATE DATABASE online_shop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;'
-      },
-      {
-        id: 'tip-ef-update',
-        tag: 'Entity Framework',
-        question: 'После изменения таблицы в SSMS модель Entity Framework не видит новые столбцы',
-        answer: 'В EF6 (Database First) откройте диаграмму .edmx, нажмите правой кнопкой по пустому месту -> Update Model from Database -> вкладка Refresh и пересоберите проект. В EF Core повторно запустите Scaffold-DbContext с ключом -Force.',
-        code: null
-      },
-      {
-        id: 'tip-wpf-refresh',
-        tag: 'WPF',
-        question: 'После добавления или удаления товара ListView / DataGrid не обновляется',
-        answer: 'Обычный List<T> не уведомляет интерфейс об изменениях. После вызова SaveChanges() повторно присвойте ItemsSource обновлённый список из контекста (или используйте ObservableCollection<T>).',
-        code: 'ProductsList.ItemsSource = null;\nProductsList.ItemsSource = DemoEntities.GetContext().Products.ToList();'
-      },
-      {
-        id: 'tip-paths',
-        tag: 'WPF · Картинки',
-        question: 'Изображения товаров или заглушка не отображаются на другом компьютере',
-        answer: 'Не храните в БД абсолютные пути вроде C:\\Users\\... Используйте относительные пути внутри папки проекта (например, /Resources/picture.png) и установите у файлов изображений в Visual Studio свойство Build Action = Resource или Copy to Output Directory = Copy if newer.',
-        code: 'public string FullImagePath => string.IsNullOrEmpty(Image)\n    ? "/Resources/placeholder.png"\n    : $"/Resources/{Image}";'
-      }
-    ];
-
-    const TABS = [
-      { id: 'all', label: 'Все уроки' },
-      { id: 'db', label: 'БД' },
-      { id: 'demo2024', label: 'Демка 2024' },
-      { id: 'demo2026', label: 'Демка 2026' },
-      { id: 'articles', label: 'Статьи и шпаргалки' },
-      { id: 'tips', label: 'Подсказки студентам' }
-    ];
-
-    const STORAGE_DONE_KEY = 'dimka_portal_done_v2';
-    const STORAGE_THEME_KEY = 'dimka_portal_theme_v2';
-    const STORAGE_VIEW_KEY = 'dimka_portal_view_v2';
-
-    const state = {
-      activeTab: 'all',
-      viewMode: loadViewMode(),
-      hideCompleted: false,
-      activeTag: null,
-      searchQuery: '',
-      completedIds: loadCompleted(),
-      openTipId: TIPS[0] ? TIPS[0].id : null,
-      activeLessonId: null,
-      activeArticleId: null
-    };
-
-    function loadViewMode() {
-      try {
-        const v = localStorage.getItem(STORAGE_VIEW_KEY);
-        return v === 'roadmap' ? 'roadmap' : 'grid';
-      } catch (e) {
-        return 'grid';
-      }
-    }
-
-    function loadCompleted() {
-      try {
-        const raw = localStorage.getItem(STORAGE_DONE_KEY);
-        if (!raw) return new Set();
-        const arr = JSON.parse(raw);
-        return Array.isArray(arr) ? new Set(arr) : new Set();
-      } catch (e) {
-        return new Set();
-      }
-    }
-
-    function saveCompleted() {
-      try {
-        localStorage.setItem(STORAGE_DONE_KEY, JSON.stringify(Array.from(state.completedIds)));
-      } catch (e) {}
-    }
-
-    function escapeHtml(str) {
-      return String(str == null ? '' : str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function formatRichText(str) {
-      let html = escapeHtml(str);
-      const tokens = [];
-      html = html.replace(/``([\s\S]+?)``/g, function (_, inner) {
-        const idx = tokens.length;
-        tokens.push('<code class="inline-code">' + inner.trim() + '</code>');
-        return '%%CODE_' + idx + '%%';
-      });
-      html = html.replace(/`([^`]+?)`/g, function (_, inner) {
-        const idx = tokens.length;
-        tokens.push('<code class="inline-code">' + inner + '</code>');
-        return '%%CODE_' + idx + '%%';
-      });
-      html = html.replace(/\*\*([^*]+?)\*\*/g, '<strong class="font-semibold text-ink">$1</strong>');
-      html = html.replace(/%%CODE_(\d+)%%/g, function (_, idx) {
-        return tokens[Number(idx)];
-      });
-      return html;
-    }
-
-    function copyText(text, message) {
-      const msg = message || 'Скопировано в буфер обмена';
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        ta.setSelectionRange(0, ta.value.length);
-        const ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(ok ? msg : 'Выделите и скопируйте текст вручную');
-      } catch (e) {
-        showToast('Выделите и скопируйте текст вручную');
-      }
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const box = document.getElementById('toastContainer');
-      const label = document.getElementById('toastMessage');
-      if (!box || !label) return;
-      label.textContent = msg;
-      box.classList.remove('opacity-0', 'translate-y-3');
-      box.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () {
-        box.classList.remove('opacity-100', 'translate-y-0');
-        box.classList.add('opacity-0', 'translate-y-3');
-      }, 2400);
-    }
-
-    function updateThemeUI() {
-      const dark = document.documentElement.classList.contains('dark');
-      document.getElementById('iconSun').classList.toggle('hidden', !dark);
-      document.getElementById('iconMoon').classList.toggle('hidden', dark);
-      const btn = document.getElementById('themeToggleBtn');
-      btn.setAttribute('title', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
-      btn.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
-    }
-
-    function toggleTheme() {
-      const nextDark = !document.documentElement.classList.contains('dark');
-      document.documentElement.classList.toggle('dark', nextDark);
-      try {
-        localStorage.setItem(STORAGE_THEME_KEY, nextDark ? 'dark' : 'light');
-      } catch (e) {}
-      updateThemeUI();
-    }
-
-    function getLessonsForTab(tabId) {
-      if (tabId === 'db' || tabId === 'demo2024' || tabId === 'demo2026') {
-        return LESSONS.filter(function (l) {
-          return l.categoryId === tabId;
-        });
-      }
-      return LESSONS;
-    }
-
-    function getTabCount(tabId) {
-      if (tabId === 'all') return LESSONS.length;
-      if (tabId === 'articles') return ARTICLES.length;
-      if (tabId === 'tips') return TIPS.length;
-      return LESSONS.filter(function (l) {
-        return l.categoryId === tabId;
-      }).length;
-    }
-
-    function getLessonSearchText(lesson) {
-      const parts = [
-        lesson.title,
-        lesson.category,
-        (lesson.tags || []).join(' '),
-        (lesson.summary || []).join(' '),
-        lesson.code || ''
-      ];
-      if (lesson.notes) {
-        parts.push(lesson.notes.dbContext || '');
-        (lesson.notes.theory || []).forEach(function (b) {
-          if (b.text) parts.push(b.text);
-          if (b.items) parts.push(b.items.join(' '));
-          if (b.headers) parts.push(b.headers.join(' '));
-          if (b.rows) {
-            b.rows.forEach(function (r) {
-              parts.push(r.join(' '));
-            });
-          }
-        });
-        (lesson.notes.examples || []).forEach(function (ex) {
-          parts.push(ex.title || '', ex.code || '');
-        });
-        (lesson.notes.mistakes || []).forEach(function (m) {
-          parts.push(m.title || '', m.text || '');
-        });
-        (lesson.notes.extras || []).forEach(function (ex) {
-          parts.push(ex.title || '', ex.text || '');
-        });
-      }
-      return parts.join(' ').toLowerCase();
-    }
-
-    function buildLessonSvg(lesson) {
-      if (lesson.thumb) {
-        return '<img src="' + escapeHtml(lesson.thumb) + '" alt="' + escapeHtml(lesson.title) + '" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />';
-      }
-
-      const num = escapeHtml(lesson.num);
-      const cat = escapeHtml(lesson.category.toUpperCase());
-      const subtitle = escapeHtml((lesson.tags || []).slice(0, 3).join(' · '));
-      const pid = 'pat-' + escapeHtml(lesson.id);
-
-      let schema = '';
-      if (lesson.categoryId === 'db') {
-        schema =
-          '<g transform="translate(216, 28)" stroke="currentColor" stroke-width="1.3" fill="none">' +
-            '<rect x="0" y="0" width="70" height="48" rx="6" class="text-accent/45" />' +
-            '<line x1="0" y1="14" x2="70" y2="14" class="text-accent/40" />' +
-            '<line x1="10" y1="24" x2="48" y2="24" class="text-accent/30" />' +
-            '<line x1="10" y1="34" x2="58" y2="34" class="text-accent/25" />' +
-            '<rect x="74" y="66" width="72" height="48" rx="6" class="text-accent/45" />' +
-            '<line x1="74" y1="80" x2="146" y2="80" class="text-accent/40" />' +
-            '<line x1="84" y1="90" x2="126" y2="90" class="text-accent/30" />' +
-            '<line x1="84" y1="100" x2="136" y2="100" class="text-accent/25" />' +
-            '<path d="M70 26 H92 V66" class="text-accent/60" />' +
-            '<circle cx="70" cy="26" r="2.6" class="fill-accent text-accent" />' +
-            '<circle cx="92" cy="66" r="2.6" class="fill-accent text-accent" />' +
-          '</g>';
-      } else if (lesson.categoryId === 'demo2024') {
-        schema =
-          '<g transform="translate(214, 30)" stroke="currentColor" stroke-width="1.3" fill="none">' +
-            '<rect x="0" y="0" width="144" height="98" rx="8" class="text-accent/40" />' +
-            '<line x1="0" y1="20" x2="144" y2="20" class="text-accent/35" />' +
-            '<circle cx="12" cy="10" r="2.2" class="fill-accent/70 text-accent/70" />' +
-            '<circle cx="21" cy="10" r="2.2" class="fill-accent/40 text-accent/40" />' +
-            '<rect x="12" y="32" width="46" height="54" rx="5" class="text-accent/30" />' +
-            '<rect x="68" y="32" width="64" height="23" rx="5" class="text-accent/50" />' +
-            '<rect x="68" y="63" width="64" height="23" rx="5" class="text-accent/30" />' +
-          '</g>';
-      } else {
-        schema =
-          '<g transform="translate(212, 30)" stroke="currentColor" stroke-width="1.3" fill="none">' +
-            '<rect x="0" y="8" width="44" height="34" rx="6" class="text-accent/45" />' +
-            '<rect x="0" y="54" width="44" height="34" rx="6" class="text-accent/35" />' +
-            '<rect x="66" y="28" width="80" height="42" rx="7" class="text-accent/55" />' +
-            '<line x1="78" y1="44" x2="132" y2="44" class="text-accent/40" />' +
-            '<line x1="78" y1="54" x2="118" y2="54" class="text-accent/30" />' +
-            '<path d="M44 25 H55 V44 H66" class="text-accent/55" />' +
-            '<path d="M44 71 H55 V54 H66" class="text-accent/40" />' +
-            '<circle cx="66" cy="49" r="2.8" class="fill-accent text-accent" />' +
-          '</g>';
-      }
-
-      return (
-        '<svg viewBox="0 0 380 206" class="w-full h-full block bg-soft/75 text-ink transition-transform duration-500 ease-out group-hover:scale-[1.02]" aria-hidden="true">' +
-          '<defs>' +
-            '<pattern id="' + pid + '" width="20" height="20" patternUnits="userSpaceOnUse">' +
-              '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-width="0.6" class="text-accent/12" />' +
-            '</pattern>' +
-          '</defs>' +
-          '<rect width="380" height="206" fill="url(#' + pid + ')" />' +
-          schema +
-          '<text x="20" y="122" font-family="IBM Plex Mono, monospace" font-size="56" font-weight="600" letter-spacing="-2.5" class="fill-accent/20">' + num + '</text>' +
-          '<line x1="20" y1="142" x2="360" y2="142" stroke="currentColor" stroke-width="1" class="text-accent/20" />' +
-          '<text x="20" y="164" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" letter-spacing="0.8" class="fill-accent">' + cat + '</text>' +
-          '<text x="20" y="182" font-family="IBM Plex Mono, monospace" font-size="10.5" class="fill-muted">' + subtitle + '</text>' +
-        '</svg>'
-      );
-    }
-
-    function updateProgressAndWidget() {
-      const totalAll = LESSONS.length;
-      const doneAll = LESSONS.filter(function (l) {
-        return state.completedIds.has(l.id);
-      }).length;
-
-      document.getElementById('headerProgressDone').textContent = String(doneAll);
-      document.getElementById('headerProgressTotal').textContent = String(totalAll);
-
-      const scopeLessons = getLessonsForTab(state.activeTab);
-      const scopeDone = scopeLessons.filter(function (l) {
-        return state.completedIds.has(l.id);
-      }).length;
-      const scopePercent = scopeLessons.length > 0 ? Math.round((scopeDone / scopeLessons.length) * 100) : 0;
-
-      const tabObj = TABS.find(function (t) {
-        return t.id === state.activeTab;
-      });
-      const labelText = (state.activeTab === 'articles' || state.activeTab === 'tips') ? 'Все уроки' : (tabObj ? tabObj.label : 'Все уроки');
-
-      document.getElementById('sectionProgressLabel').textContent = labelText;
-      document.getElementById('sectionProgressText').textContent = scopeDone + ' / ' + scopeLessons.length + ' (' + scopePercent + '%)';
-      document.getElementById('sectionProgressBar').style.width = scopePercent + '%';
-      document.getElementById('resetProgressBtn').classList.toggle('hidden', doneAll === 0);
-
-      const widget = document.getElementById('nextLessonWidget');
-      const nextLesson = scopeLessons.find(function (l) {
-        return !state.completedIds.has(l.id);
-      }) || LESSONS.find(function (l) {
-        return !state.completedIds.has(l.id);
-      });
-
-      if (nextLesson) {
-        widget.innerHTML =
-          '<div>' +
-            '<div class="flex items-center justify-between gap-2 mb-2">' +
-              '<span class="font-mono text-[11px] uppercase tracking-wider text-accent font-semibold">' + (doneAll > 0 ? 'Продолжить обучение' : 'Следующий урок') + '</span>' +
-              '<div class="flex items-center gap-1.5">' +
-                (nextLesson.notes ? '<span class="px-2 py-0.5 rounded-md border border-accent/35 bg-soft text-accent font-mono text-[10px] font-semibold">Конспект</span>' : '') +
-                '<span class="px-2 py-0.5 rounded-md bg-soft text-accent font-mono text-[11px] font-semibold">' + escapeHtml(nextLesson.category) + ' · ' + escapeHtml(nextLesson.num) + '</span>' +
-              '</div>' +
-            '</div>' +
-            '<p class="text-sm sm:text-base font-bold text-ink leading-snug">' + escapeHtml(nextLesson.title) + '</p>' +
-          '</div>' +
-          '<div class="flex flex-wrap items-center gap-2 pt-3 border-t border-line/80">' +
-            '<button type="button" data-open-lesson="' + escapeHtml(nextLesson.id) + '" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent text-white dark:text-[#0E1210] text-xs sm:text-sm font-semibold hover:bg-accent-hover transition-colors">' +
-              '<span>' + (nextLesson.notes ? 'Открыть урок и конспект' : 'Открыть разбор') + '</span>' +
-              '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>' +
-            '</button>' +
-            '<a href="' + escapeHtml(nextLesson.vk) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl border border-line bg-paper text-xs font-semibold text-ink hover:border-accent hover:text-accent transition-colors">VK Видео</a>' +
-          '</div>';
-      } else {
-        widget.innerHTML =
-          '<div>' +
-            '<span class="inline-block px-2 py-0.5 rounded-md bg-soft text-accent font-mono text-[11px] font-semibold mb-2">100% пройдено</span>' +
-            '<p class="text-base font-bold text-ink leading-snug">Все ' + totalAll + ' видеоуроков отмечены как пройденные</p>' +
-            '<p class="mt-1 text-xs text-muted">Повторите сложные темы в разделе шпаргалок или проверьте чек-лист перед экзаменом.</p>' +
-          '</div>' +
-          '<div class="pt-3 border-t border-line/80">' +
-            '<button type="button" data-go-tab="articles" class="px-4 py-2 rounded-xl bg-accent text-white dark:text-[#0E1210] text-xs sm:text-sm font-semibold hover:bg-accent-hover transition-colors">Открыть шпаргалки</button>' +
-          '</div>';
-      }
-
-      widget.querySelectorAll('[data-open-lesson]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          openLessonModal(btn.getAttribute('data-open-lesson'), true);
-        });
-      });
-
-      widget.querySelectorAll('[data-go-tab]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setActiveTab(btn.getAttribute('data-go-tab'), true);
-        });
-      });
-    }
-
-    function renderTabs() {
-      const container = document.getElementById('mainTabs');
-      container.innerHTML = TABS.map(function (tab) {
-        const isActive = state.activeTab === tab.id;
-        const count = getTabCount(tab.id);
-        return (
-          '<button type="button" role="tab" aria-selected="' + isActive + '" data-tab-id="' + tab.id + '" class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors ' +
-          (isActive
-            ? 'bg-accent text-white dark:text-[#0E1210] border-accent'
-            : 'bg-surface text-ink border-line hover:border-accent/50 hover:text-accent') +
-          '">' +
-            '<span>' + escapeHtml(tab.label) + '</span>' +
-            '<span class="font-mono text-[11px] px-1.5 py-0.5 rounded-md ' + (isActive ? 'bg-white/20 dark:bg-black/20' : 'bg-paper text-muted') + '">' + count + '</span>' +
-          '</button>'
-        );
-      }).join('');
-
-      container.querySelectorAll('[data-tab-id]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setActiveTab(btn.getAttribute('data-tab-id'), true);
-        });
-      });
-    }
-
-    function renderTagFilters() {
-      const isLessonTab = state.activeTab !== 'articles' && state.activeTab !== 'tips';
-      const bar = document.getElementById('lessonControlsBar');
-      bar.classList.toggle('hidden', !isLessonTab);
-      if (!isLessonTab) return;
-
-      const scope = getLessonsForTab(state.activeTab);
-      const tagSet = [];
-      scope.forEach(function (l) {
-        (l.tags || []).forEach(function (t) {
-          if (tagSet.indexOf(t) === -1) tagSet.push(t);
-        });
-      });
-
-      if (state.activeTag && tagSet.indexOf(state.activeTag) === -1) {
-        state.activeTag = null;
-      }
-
-      const container = document.getElementById('tagFilters');
-      const chips = ['Все теги'].concat(tagSet);
-      container.innerHTML = chips.map(function (tag) {
-        const isAll = tag === 'Все теги';
-        const active = isAll ? !state.activeTag : state.activeTag === tag;
-        return (
-          '<button type="button" data-filter-tag="' + (isAll ? '' : escapeHtml(tag)) + '" class="shrink-0 px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium border transition-colors ' +
-          (active
-            ? 'bg-soft text-accent border-accent/40'
-            : 'bg-surface text-muted border-line hover:text-ink hover:border-ink/25') +
-          '">' + escapeHtml(tag) + '</button>'
-        );
-      }).join('');
-
-      container.querySelectorAll('[data-filter-tag]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const val = btn.getAttribute('data-filter-tag');
-          state.activeTag = val || null;
-          renderTagFilters();
-          renderContent();
-        });
-      });
-
-      document.querySelectorAll('[data-view-mode]').forEach(function (btn) {
-        const active = btn.getAttribute('data-view-mode') === state.viewMode;
-        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ' +
-          (active ? 'bg-soft text-accent' : 'text-muted hover:text-ink');
-      });
-    }
-
-    function renderEmptyState(message) {
-      return (
-        '<div class="bg-surface border border-line rounded-2xl p-10 text-center">' +
-          '<p class="font-mono text-xs uppercase tracking-wider text-muted mb-1.5">Пустой результат</p>' +
-          '<p class="text-base font-semibold text-ink">' + escapeHtml(message) + '</p>' +
-          '<button type="button" id="resetFiltersBtn" class="mt-4 px-4 py-2 rounded-xl border border-line bg-paper text-xs sm:text-sm font-semibold text-ink hover:border-accent hover:text-accent transition-colors">Сбросить фильтры</button>' +
-        '</div>'
-      );
-    }
-
-    function bindEmptyReset() {
-      const btn = document.getElementById('resetFiltersBtn');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        state.searchQuery = '';
-        state.activeTag = null;
-        state.hideCompleted = false;
-        document.getElementById('searchInput').value = '';
-        document.getElementById('clearSearchBtn').classList.add('hidden');
-        document.getElementById('searchKbdHint').classList.remove('hidden');
-        document.getElementById('hideCompletedToggle').checked = false;
-        renderTagFilters();
-        renderContent();
-      });
-    }
-
-    function renderContent() {
-      const area = document.getElementById('contentArea');
-      const query = state.searchQuery.trim().toLowerCase();
-
-      if (state.activeTab === 'articles') {
-        const filtered = ARTICLES.filter(function (a) {
-          if (!query) return true;
-          const hay = (a.title + ' ' + a.summary + ' ' + a.category + ' ' + a.blocks.map(function (b) {
-            return (b.text || '') + ' ' + (b.code || '') + ' ' + (b.items ? b.items.join(' ') : '');
-          }).join(' ')).toLowerCase();
-          return hay.indexOf(query) !== -1;
-        });
-
-        if (filtered.length === 0) {
-          area.innerHTML = renderEmptyState('По вашему запросу статей не найдено.');
-          bindEmptyReset();
-          return;
-        }
-
-        area.innerHTML =
-          '<div class="grid grid-cols-1 md:grid-cols-2 gap-5">' +
-          filtered.map(function (article, idx) {
-            return (
-              '<article data-open-article="' + escapeHtml(article.id) + '" tabindex="0" role="button" style="animation-delay:' + Math.min(idx * 35, 240) + 'ms" class="stagger-item group cursor-pointer bg-surface border border-line rounded-2xl p-5 sm:p-6 flex flex-col hover:border-accent/55 hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-2 focus:ring-accent/40">' +
-                '<div class="flex items-center justify-between gap-2 mb-3">' +
-                  '<span class="px-2.5 py-0.5 rounded-md bg-soft text-accent font-mono text-[11px] font-semibold">' + escapeHtml(article.category) + '</span>' +
-                  '<span class="font-mono text-[11px] text-muted">' + escapeHtml(article.readTime) + '</span>' +
-                '</div>' +
-                '<h2 class="text-base sm:text-lg font-bold text-ink leading-snug group-hover:text-accent transition-colors">' + escapeHtml(article.title) + '</h2>' +
-                '<p class="mt-2 text-sm text-muted leading-relaxed flex-1">' + escapeHtml(article.summary) + '</p>' +
-                '<div class="mt-4 pt-3.5 border-t border-line/80 flex items-center justify-between text-xs font-semibold text-accent">' +
-                  '<span>Открыть шпаргалку</span>' +
-                  '<span class="font-mono text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all">→</span>' +
-                '</div>' +
-              '</article>'
-            );
-          }).join('') +
-          '</div>';
-
-        area.querySelectorAll('[data-open-article]').forEach(function (card) {
-          const open = function () {
-            openArticleModal(card.getAttribute('data-open-article'), true);
-          };
-          card.addEventListener('click', open);
-          card.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              open();
-            }
-          });
-        });
-        return;
-      }
-
-      if (state.activeTab === 'tips') {
-        const filtered = TIPS.filter(function (t) {
-          if (!query) return true;
-          return (
-            t.question.toLowerCase().indexOf(query) !== -1 ||
-            t.answer.toLowerCase().indexOf(query) !== -1 ||
-            t.tag.toLowerCase().indexOf(query) !== -1 ||
-            (t.code && t.code.toLowerCase().indexOf(query) !== -1)
-          );
-        });
-
-        if (filtered.length === 0) {
-          area.innerHTML = renderEmptyState('По вашему запросу подсказок не найдено.');
-          bindEmptyReset();
-          return;
-        }
-
-        area.innerHTML =
-          '<div class="space-y-3">' +
-          filtered.map(function (tip, idx) {
-            const isOpen = state.openTipId === tip.id || Boolean(query);
-            return (
-              '<div style="animation-delay:' + Math.min(idx * 30, 200) + 'ms" class="stagger-item bg-surface border rounded-2xl transition-colors ' + (isOpen ? 'border-accent/50' : 'border-line hover:border-ink/25') + '">' +
-                '<button type="button" data-tip-id="' + escapeHtml(tip.id) + '" aria-expanded="' + isOpen + '" class="w-full text-left px-5 py-4 flex items-start justify-between gap-4">' +
-                  '<div class="space-y-1.5">' +
-                    '<span class="inline-block px-2 py-0.5 rounded bg-soft text-accent font-mono text-[11px] font-semibold">' + escapeHtml(tip.tag) + '</span>' +
-                    '<h3 class="text-sm sm:text-base font-bold text-ink leading-snug">' + escapeHtml(tip.question) + '</h3>' +
-                  '</div>' +
-                  '<span class="mt-1 w-7 h-7 rounded-lg border border-line bg-paper flex items-center justify-center shrink-0 text-muted transition-transform ' + (isOpen ? 'rotate-45 text-accent border-accent/40 bg-soft' : '') + '">' +
-                    '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>' +
-                  '</span>' +
-                '</button>' +
-                (isOpen
-                  ? '<div class="px-5 pb-5 border-t border-line/80">' +
-                      '<p class="mt-3.5 text-sm text-muted leading-relaxed">' + escapeHtml(tip.answer) + '</p>' +
-                      (tip.code
-                        ? '<div class="mt-3 rounded-xl border border-line bg-paper overflow-hidden">' +
-                            '<pre class="code-scroll p-3.5 font-mono text-xs text-ink overflow-x-auto leading-relaxed"><code>' + escapeHtml(tip.code) + '</code></pre>' +
-                          '</div>'
-                        : '') +
-                    '</div>'
-                  : '') +
-              '</div>'
-            );
-          }).join('') +
-          '</div>';
-
-        area.querySelectorAll('[data-tip-id]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const id = btn.getAttribute('data-tip-id');
-            state.openTipId = state.openTipId === id ? null : id;
-            renderContent();
-          });
-        });
-        return;
-      }
-
-      const lessons = getLessonsForTab(state.activeTab).filter(function (l) {
-        if (state.hideCompleted && state.completedIds.has(l.id)) return false;
-        if (state.activeTag && (l.tags || []).indexOf(state.activeTag) === -1) return false;
-        if (query && getLessonSearchText(l).indexOf(query) === -1) return false;
-        return true;
-      });
-
-      if (lessons.length === 0) {
-        area.innerHTML = renderEmptyState('Нет уроков, подходящих под выбранные фильтры.');
-        bindEmptyReset();
-        return;
-      }
-
-      if (state.viewMode === 'roadmap') {
-        area.innerHTML =
-          '<div class="relative pl-6 sm:pl-8 space-y-4 before:content-[\'\'] before:absolute before:left-[11px] sm:before:left-[15px] before:top-3 before:bottom-3 before:w-px before:bg-line">' +
-          lessons.map(function (lesson, idx) {
-            const done = state.completedIds.has(lesson.id);
-            const hasNotes = Boolean(lesson.notes);
-            return (
-              '<article style="animation-delay:' + Math.min(idx * 30, 260) + 'ms" class="stagger-item relative bg-surface border rounded-2xl p-4 sm:p-5 transition-all ' + (done ? 'border-accent/45 bg-elevated' : 'border-line hover:border-accent/45') + '">' +
-                '<button type="button" data-toggle-done="' + escapeHtml(lesson.id) + '" aria-label="Отметить пройденным" class="absolute -left-6 sm:-left-8 top-5 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ' + (done ? 'bg-accent border-accent text-white dark:text-[#0E1210]' : 'bg-paper border-line hover:border-accent') + '">' +
-                  (done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>' : '<span class="w-1.5 h-1.5 rounded-full bg-muted/50"></span>') +
-                '</button>' +
-                '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
-                  '<div class="min-w-0 cursor-pointer" data-open-lesson="' + escapeHtml(lesson.id) + '">' +
-                    '<div class="flex flex-wrap items-center gap-1.5 mb-1.5">' +
-                      '<span class="px-2 py-0.5 rounded-md bg-soft text-accent font-mono text-[11px] font-semibold">' + escapeHtml(lesson.category) + ' · ' + escapeHtml(lesson.num) + '</span>' +
-                      (hasNotes ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-accent text-white dark:text-[#0E1210] font-mono text-[10px] font-semibold">Конспект</span>' : '') +
-                      (lesson.tags || []).map(function (t) {
-                        return '<span class="px-2 py-0.5 rounded-md bg-paper border border-line font-mono text-[10px] text-muted">' + escapeHtml(t) + '</span>';
-                      }).join('') +
-                    '</div>' +
-                    '<h3 class="text-sm sm:text-base font-bold text-ink hover:text-accent transition-colors leading-snug">' + escapeHtml(lesson.title) + '</h3>' +
-                  '</div>' +
-                  '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
-                    '<button type="button" data-open-lesson="' + escapeHtml(lesson.id) + '" class="px-3.5 py-2 rounded-xl bg-accent text-white dark:text-[#0E1210] text-xs font-semibold hover:bg-accent-hover transition-colors">' + (hasNotes ? 'Конспект и видео' : 'Открыть разбор') + '</button>' +
-                    '<a href="' + escapeHtml(lesson.vk) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl border border-line bg-paper text-xs font-semibold text-ink hover:border-accent hover:text-accent transition-colors">VK</a>' +
-                    '<a href="' + escapeHtml(lesson.yt) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl border border-line bg-paper text-xs font-semibold text-ink hover:border-accent hover:text-accent transition-colors">YT</a>' +
-                  '</div>' +
-                '</div>' +
-              '</article>'
-            );
-          }).join('') +
-          '</div>';
-      } else {
-        area.innerHTML =
-          '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">' +
-          lessons.map(function (lesson, idx) {
-            const done = state.completedIds.has(lesson.id);
-            const hasNotes = Boolean(lesson.notes);
-            return (
-              '<article style="animation-delay:' + Math.min(idx * 30, 280) + 'ms" class="stagger-item group flex flex-col bg-surface border rounded-2xl overflow-hidden transition-all hover:-translate-y-0.5 ' + (done ? 'border-accent/50 bg-elevated' : 'border-line hover:border-accent/45') + '">' +
-                '<div data-open-lesson="' + escapeHtml(lesson.id) + '" class="relative aspect-[380/206] overflow-hidden border-b border-line cursor-pointer">' +
-                  buildLessonSvg(lesson) +
-                  '<div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">' +
-                    '<span class="px-2 py-0.5 rounded-md bg-ink/85 text-paper font-mono text-[11px] font-semibold">' + escapeHtml(lesson.category) + ' · ' + escapeHtml(lesson.num) + '</span>' +
-                    (hasNotes ? '<span class="px-2 py-0.5 rounded-md bg-accent text-white dark:text-[#0E1210] font-mono text-[10px] font-semibold tracking-tight">Конспект</span>' : '') +
-                  '</div>' +
-                  '<button type="button" data-toggle-done="' + escapeHtml(lesson.id) + '" aria-label="Отметить урок пройденным" title="' + (done ? 'Урок пройден' : 'Отметить пройденным') + '" class="absolute top-3 right-3 w-7 h-7 rounded-lg border flex items-center justify-center transition-colors ' + (done ? 'bg-accent border-accent text-white dark:text-[#0E1210]' : 'bg-surface/90 border-line text-muted hover:border-accent hover:text-accent') + '">' +
-                    '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>' +
-                  '</button>' +
-                '</div>' +
-                '<div class="p-4 sm:p-5 flex-1 flex flex-col">' +
-                  '<div class="flex flex-wrap items-center gap-1.5 mb-2.5">' +
-                    (lesson.tags || []).slice(0, 3).map(function (t) {
-                      return '<span class="px-2 py-0.5 rounded-md bg-soft text-accent font-mono text-[10px] font-semibold">' + escapeHtml(t) + '</span>';
-                    }).join('') +
-                  '</div>' +
-                  '<h3 data-open-lesson="' + escapeHtml(lesson.id) + '" class="cursor-pointer text-[15px] font-bold text-ink group-hover:text-accent transition-colors leading-snug mb-4 flex-1">' + escapeHtml(lesson.title) + '</h3>' +
-                  '<div class="space-y-2 pt-3.5 border-t border-line/80">' +
-                    '<button type="button" data-open-lesson="' + escapeHtml(lesson.id) + '" class="w-full py-2 px-3 rounded-xl bg-soft text-accent text-xs font-semibold hover:bg-accent hover:text-white dark:hover:text-[#0E1210] transition-colors">' + (hasNotes ? 'Конспект и видео' : 'Открыть разбор') + '</button>' +
-                    '<div class="grid grid-cols-2 gap-2">' +
-                      '<a href="' + escapeHtml(lesson.vk) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl border border-line bg-paper text-xs font-semibold text-ink hover:border-accent hover:text-accent transition-colors">VK Видео</a>' +
-                      '<a href="' + escapeHtml(lesson.yt) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl border border-line bg-paper text-xs font-semibold text-ink hover:border-accent hover:text-accent transition-colors">YouTube</a>' +
-                    '</div>' +
-                  '</div>' +
-                '</div>' +
-              '</article>'
-            );
-          }).join('') +
-          '</div>';
-      }
-
-      area.querySelectorAll('[data-open-lesson]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          openLessonModal(el.getAttribute('data-open-lesson'), true);
-        });
-      });
-
-      area.querySelectorAll('[data-toggle-done]').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          toggleLessonDone(btn.getAttribute('data-toggle-done'));
-        });
-      });
-    }
-
-    function toggleLessonDone(lessonId) {
-      if (state.completedIds.has(lessonId)) {
-        state.completedIds.delete(lessonId);
-      } else {
-        state.completedIds.add(lessonId);
-      }
-      saveCompleted();
-      updateProgressAndWidget();
-      renderContent();
-      if (state.activeLessonId === lessonId) {
-        updateLessonDoneButton(lessonId);
-      }
-    }
-
-    function updateLessonDoneButton(lessonId) {
-      const btn = document.getElementById('modalInlineDoneBtn');
-      if (!btn) return;
-      const done = state.completedIds.has(lessonId);
-      btn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ' +
-        (done ? 'bg-accent text-white dark:text-[#0E1210] border-accent' : 'bg-surface text-ink border-line hover:border-accent hover:text-accent');
-      btn.innerHTML =
-        '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>' +
-        '<span>' + (done ? 'Урок пройден' : 'Отметить пройденным') + '</span>';
-    }
-
-    function updateLessonNavButtons(lessonId) {
-      const idx = LESSONS.findIndex(function (l) {
-        return l.id === lessonId;
-      });
-      const prevBtn = document.getElementById('modalPrevLessonBtn');
-      const nextBtn = document.getElementById('modalNextLessonBtn');
-      prevBtn.disabled = idx <= 0;
-      nextBtn.disabled = idx === -1 || idx >= LESSONS.length - 1;
-      prevBtn.dataset.targetId = idx > 0 ? LESSONS[idx - 1].id : '';
-      nextBtn.dataset.targetId = (idx !== -1 && idx < LESSONS.length - 1) ? LESSONS[idx + 1].id : '';
-    }
-
-    function renderNotesHtml(notes) {
-      const exCount = (notes.examples || []).length;
-      const errCount = (notes.mistakes || []).length;
-      const extCount = (notes.extras || []).length;
-
-      const navHtml =
-        '<div class="sticky top-0 z-10 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2.5 bg-surface/95 backdrop-blur-sm border-y border-line flex items-center gap-1.5 overflow-x-auto no-scrollbar">' +
-          '<button type="button" data-scroll-sec="note-sec-theory" class="shrink-0 px-3 py-1.5 rounded-lg bg-soft text-accent font-mono text-[11px] font-semibold hover:bg-accent hover:text-white dark:hover:text-[#0E1210] transition-colors">Теория</button>' +
-          (exCount ? '<button type="button" data-scroll-sec="note-sec-examples" class="shrink-0 px-3 py-1.5 rounded-lg bg-paper border border-line text-ink font-mono text-[11px] font-semibold hover:border-accent hover:text-accent transition-colors">Примеры SQL (' + exCount + ')</button>' : '') +
-          (errCount ? '<button type="button" data-scroll-sec="note-sec-mistakes" class="shrink-0 px-3 py-1.5 rounded-lg bg-warn-bg border border-warn-line text-warn-ink font-mono text-[11px] font-semibold hover:opacity-85 transition-opacity">Частые ошибки (' + errCount + ')</button>' : '') +
-          (extCount ? '<button type="button" data-scroll-sec="note-sec-extras" class="shrink-0 px-3 py-1.5 rounded-lg bg-soft/70 border border-accent/25 text-accent font-mono text-[11px] font-semibold hover:border-accent transition-colors">Важные дополнения (' + extCount + ')</button>' : '') +
-        '</div>';
-
-      const theoryBlocksHtml = (notes.theory || []).map(function (block) {
-        if (block.type === 'subheading') {
-          return '<h4 class="text-sm sm:text-[15px] font-bold text-ink pt-2">' + escapeHtml(block.text) + '</h4>';
-        }
-        if (block.type === 'paragraph') {
-          return '<p class="text-sm sm:text-[15px] text-ink/90 leading-relaxed">' + formatRichText(block.text) + '</p>';
-        }
-        if (block.type === 'list') {
-          return (
-            '<ul class="space-y-2.5 text-sm sm:text-[15px] text-ink/90 leading-relaxed">' +
-            (block.items || []).map(function (item) {
-              return '<li class="flex items-start gap-2.5"><span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>' + formatRichText(item) + '</span></li>';
-            }).join('') +
-            '</ul>'
-          );
-        }
-        if (block.type === 'table') {
-          return (
-            '<div class="overflow-x-auto rounded-xl border border-line bg-paper">' +
-              '<table class="w-full text-left border-collapse text-xs sm:text-sm">' +
-                '<thead>' +
-                  '<tr class="bg-elevated border-b border-line">' +
-                    (block.headers || []).map(function (h) {
-                      return '<th class="px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-wider font-semibold text-accent whitespace-nowrap">' + escapeHtml(h) + '</th>';
-                    }).join('') +
-                  '</tr>' +
-                '</thead>' +
-                '<tbody class="divide-y divide-line">' +
-                  (block.rows || []).map(function (row) {
-                    return (
-                      '<tr class="bg-surface/70 hover:bg-soft/35 transition-colors">' +
-                        row.map(function (cell, cIdx) {
-                          return '<td class="px-3.5 py-2.5 align-top leading-relaxed ' + (cIdx === 0 ? 'font-semibold text-ink whitespace-nowrap' : 'text-ink/90') + '">' + formatRichText(cell) + '</td>';
-                        }).join('') +
-                      '</tr>'
-                    );
-                  }).join('') +
-                '</tbody>' +
-              '</table>' +
-            '</div>'
-          );
-        }
-        return '';
-      }).join('');
-
-      const theorySection =
-        '<section id="note-sec-theory" class="scroll-mt-16 space-y-3.5">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-line">' +
-            '<h3 class="text-base sm:text-lg font-bold tracking-tight text-ink">Теория и ключевые понятия</h3>' +
-            (notes.dbContext ? '<span class="px-2.5 py-0.5 rounded-md bg-paper border border-line font-mono text-[11px] text-muted">БД: ' + escapeHtml(notes.dbContext) + '</span>' : '') +
-          '</div>' +
-          theoryBlocksHtml +
-        '</section>';
-
-      const examplesSection = exCount
-        ? '<section id="note-sec-examples" class="scroll-mt-16 space-y-4">' +
-            '<div class="pb-2 border-b border-line">' +
-              '<h3 class="text-base sm:text-lg font-bold tracking-tight text-ink">Примеры SQL-запросов</h3>' +
-            '</div>' +
-            notes.examples.map(function (ex, idx) {
-              return (
-                '<div class="rounded-2xl border border-line bg-paper overflow-hidden">' +
-                  '<div class="px-4 py-2.5 border-b border-line bg-elevated flex flex-wrap items-center justify-between gap-2">' +
-                    '<div class="flex items-center gap-2 min-w-0">' +
-                      '<span class="px-2 py-0.5 rounded bg-soft text-accent font-mono text-[10px] font-semibold uppercase shrink-0">' + escapeHtml(ex.lang || 'MySQL') + '</span>' +
-                      '<span class="text-xs sm:text-sm font-semibold text-ink truncate">' + escapeHtml(ex.title) + '</span>' +
-                    '</div>' +
-                    '<button type="button" data-copy-example="' + idx + '" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-line bg-surface font-mono text-[11px] font-semibold text-ink hover:border-accent hover:text-accent transition-colors shrink-0">' +
-                      '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184"/></svg>' +
-                      '<span>Копировать</span>' +
-                    '</button>' +
-                  '</div>' +
-                  '<pre class="code-scroll p-4 font-mono text-xs sm:text-[13px] text-ink overflow-x-auto leading-relaxed"><code>' + escapeHtml(ex.code) + '</code></pre>' +
-                '</div>'
-              );
-            }).join('') +
-          '</section>'
-        : '';
-
-      const mistakesSection = errCount
-        ? '<section id="note-sec-mistakes" class="scroll-mt-16 space-y-3.5">' +
-            '<div class="pb-2 border-b border-line flex items-center gap-2">' +
-              '<span class="w-2 h-2 rounded-full bg-warn-ink shrink-0"></span>' +
-              '<h3 class="text-base sm:text-lg font-bold tracking-tight text-ink">Частые ошибки и ловушки</h3>' +
-            '</div>' +
-            '<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">' +
-              notes.mistakes.map(function (m) {
-                return (
-                  '<div class="rounded-2xl border border-warn-line bg-warn-bg p-4 space-y-1.5">' +
-                    '<h4 class="text-xs sm:text-sm font-bold text-warn-ink leading-snug">' + escapeHtml(m.title) + '</h4>' +
-                    '<p class="text-xs sm:text-[13.5px] text-ink/85 leading-relaxed">' + formatRichText(m.text) + '</p>' +
-                  '</div>'
-                );
-              }).join('') +
-            '</div>' +
-          '</section>'
-        : '';
-
-      const extrasSection = extCount
-        ? '<section id="note-sec-extras" class="scroll-mt-16 space-y-3.5">' +
-            '<div class="pb-2 border-b border-line flex items-center gap-2">' +
-              '<span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>' +
-              '<h3 class="text-base sm:text-lg font-bold tracking-tight text-ink">Важные дополнения к уроку</h3>' +
-            '</div>' +
-            '<div class="space-y-3">' +
-              notes.extras.map(function (ex) {
-                return (
-                  '<div class="rounded-2xl border border-accent/25 bg-soft/65 p-4 space-y-1.5">' +
-                    '<h4 class="text-xs sm:text-sm font-bold text-accent leading-snug">' + escapeHtml(ex.title) + '</h4>' +
-                    '<p class="text-xs sm:text-[13.5px] text-ink/90 leading-relaxed">' + formatRichText(ex.text) + '</p>' +
-                  '</div>'
-                );
-              }).join('') +
-            '</div>' +
-          '</section>'
-        : '';
-
-      return navHtml + theorySection + examplesSection + mistakesSection + extrasSection;
-    }
-
-    function openLessonModal(lessonId, updateHash) {
-      const lesson = LESSONS.find(function (l) {
-        return l.id === lessonId;
-      });
-      if (!lesson) return;
-
-      closeArticleModal(false);
-      state.activeLessonId = lesson.id;
-
-      if (updateHash) {
-        history.replaceState(null, '', '#lesson/' + lesson.id);
-      }
-
-      document.getElementById('lessonModalBadge').textContent = lesson.category + ' · ' + lesson.num;
-      document.getElementById('lessonModalNotesFlag').classList.toggle('hidden', !lesson.notes);
-      document.getElementById('lessonModalTags').innerHTML = (lesson.tags || []).map(function (t) {
-        return '<span class="px-2 py-0.5 rounded-md bg-paper border border-line font-mono text-[10px] text-muted">' + escapeHtml(t) + '</span>';
-      }).join('');
-      document.getElementById('lessonModalTitle').textContent = lesson.title;
-
-      const body = document.getElementById('lessonModalBody');
-      body.scrollTop = 0;
-
-      const videoBlock =
-        '<div class="rounded-2xl border border-line bg-elevated overflow-hidden">' +
-          '<div class="grid grid-cols-1 md:grid-cols-12 items-stretch">' +
-            '<a href="' + escapeHtml(lesson.vk) + '" target="_blank" rel="noopener noreferrer" class="group relative md:col-span-5 aspect-[380/206] md:aspect-auto md:min-h-[210px] overflow-hidden border-b md:border-b-0 md:border-r border-line block focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent">' +
-              buildLessonSvg(lesson) +
-              '<span class="absolute inset-0 bg-ink/10 dark:bg-black/20 group-hover:bg-ink/20 dark:group-hover:bg-black/30 transition-colors flex items-center justify-center">' +
-                '<span class="w-12 h-12 rounded-full bg-surface/95 border border-line text-accent flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-accent group-hover:text-white dark:group-hover:text-[#0E1210] group-hover:border-accent transition-all">' +
-                  '<svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
-                '</span>' +
-              '</span>' +
-            '</a>' +
-            '<div class="md:col-span-7 p-4 sm:p-5 flex flex-col justify-between gap-4">' +
-              '<div>' +
-                '<div class="flex flex-wrap items-center gap-1.5 mb-2">' +
-                  '<span class="px-2 py-0.5 rounded-md bg-soft text-accent font-mono text-[11px] font-semibold">' + escapeHtml(lesson.category) + '</span>' +
-                  '<span class="px-2 py-0.5 rounded-md bg-paper border border-line font-mono text-[11px] text-muted">VK Видео · YouTube</span>' +
-                '</div>' +
-                '<h3 class="text-base sm:text-lg font-bold tracking-tight text-ink leading-snug">Смотреть видеоурок</h3>' +
-                '<p class="mt-1 text-xs sm:text-sm text-muted leading-relaxed">Выберите удобную площадку — видео откроется в новой вкладке, а конспект и примеры останутся под рукой.</p>' +
-              '</div>' +
-              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
-                '<a href="' + escapeHtml(lesson.vk) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-accent text-white dark:text-[#0E1210] text-xs sm:text-sm font-semibold hover:bg-accent-hover transition-colors">' +
-                  '<span class="inline-flex items-center gap-2 min-w-0">' +
-                    '<svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
-                    '<span class="truncate">Открыть в VK Видео</span>' +
-                  '</span>' +
-                  '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>' +
-                '</a>' +
-                '<a href="' + escapeHtml(lesson.yt) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-line bg-surface text-xs sm:text-sm font-semibold text-ink hover:border-accent hover:text-accent transition-colors">' +
-                  '<span class="inline-flex items-center gap-2 min-w-0">' +
-                    '<svg class="w-4 h-4 shrink-0 text-red-600 dark:text-red-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>' +
-                    '<span class="truncate">Открыть на YouTube</span>' +
-                  '</span>' +
-                  '<svg class="w-3.5 h-3.5 shrink-0 text-muted" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>' +
-                '</a>' +
-              '</div>' +
-              '<div class="pt-3 border-t border-line/80 flex flex-wrap items-center justify-between gap-2">' +
-                '<button type="button" id="modalInlineDoneBtn"></button>' +
-                '<button type="button" id="modalCardCopyLinkBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-line bg-paper text-xs sm:text-sm font-semibold text-ink hover:border-accent hover:text-accent transition-colors">' +
-                  '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>' +
-                  '<span>Копировать ссылку</span>' +
-                '</button>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-
-      let detailsBlock = '';
-      if (lesson.notes) {
-        detailsBlock = renderNotesHtml(lesson.notes);
-      } else {
-        detailsBlock =
-          '<div class="space-y-4">' +
-            '<div>' +
-              '<h3 class="font-mono text-xs uppercase tracking-wider text-accent font-semibold mb-2.5">Что разбирается в уроке</h3>' +
-              '<ul class="space-y-2 text-sm text-ink/90">' +
-                (lesson.summary || []).map(function (point) {
-                  return '<li class="flex items-start gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>' + escapeHtml(point) + '</span></li>';
-                }).join('') +
-              '</ul>' +
-            '</div>' +
-            (lesson.code
-              ? '<div class="rounded-2xl border border-line bg-paper overflow-hidden">' +
-                  '<div class="px-4 py-2.5 border-b border-line bg-elevated flex items-center justify-between gap-2">' +
-                    '<span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">' + escapeHtml(lesson.codeLang || 'CODE') + '</span>' +
-                    '<button type="button" id="copyLessonCodeBtn" class="px-2.5 py-1 rounded-lg border border-line bg-surface font-mono text-[11px] font-semibold text-ink hover:border-accent hover:text-accent transition-colors">Копировать</button>' +
-                  '</div>' +
-                  '<pre class="code-scroll p-4 font-mono text-xs sm:text-[13px] text-ink overflow-x-auto leading-relaxed"><code>' + escapeHtml(lesson.code) + '</code></pre>' +
-                '</div>'
-              : '') +
-          '</div>';
-      }
-
-      body.innerHTML = videoBlock + detailsBlock;
-
-      updateLessonDoneButton(lesson.id);
-      updateLessonNavButtons(lesson.id);
-
-      const inlineDoneBtn = document.getElementById('modalInlineDoneBtn');
-      if (inlineDoneBtn) {
-        inlineDoneBtn.addEventListener('click', function () {
-          toggleLessonDone(lesson.id);
-        });
-      }
-
-      const cardCopyBtn = document.getElementById('modalCardCopyLinkBtn');
-      if (cardCopyBtn) {
-        cardCopyBtn.addEventListener('click', function () {
-          const url = window.location.origin + window.location.pathname + '#lesson/' + lesson.id;
-          copyText(url, 'Ссылка на урок скопирована');
-        });
-      }
-
-      body.querySelectorAll('[data-scroll-sec]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const target = document.getElementById(btn.getAttribute('data-scroll-sec'));
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
-
-      body.querySelectorAll('[data-copy-example]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const idx = Number(btn.getAttribute('data-copy-example'));
-          if (lesson.notes && lesson.notes.examples && lesson.notes.examples[idx]) {
-            copyText(lesson.notes.examples[idx].code, 'SQL-пример скопирован');
-          }
-        });
-      });
-
-      const copyCodeBtn = document.getElementById('copyLessonCodeBtn');
-      if (copyCodeBtn) {
-        copyCodeBtn.addEventListener('click', function () {
-          copyText(lesson.code, 'Код урока скопирован');
-        });
-      }
-
-      document.getElementById('lessonModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLessonModal(restoreHash) {
-      const modal = document.getElementById('lessonModal');
-      if (modal.classList.contains('hidden')) return;
-      modal.classList.add('hidden');
-      document.getElementById('lessonModalBody').innerHTML = '';
-      state.activeLessonId = null;
-      document.body.style.overflow = '';
-      if (restoreHash) {
-        history.replaceState(null, '', '#' + state.activeTab);
-      }
-    }
-
-    function openArticleModal(articleId, updateHash) {
-      const article = ARTICLES.find(function (a) {
-        return a.id === articleId;
-      });
-      if (!article) return;
-
-      closeLessonModal(false);
-      state.activeArticleId = article.id;
-
-      if (updateHash) {
-        history.replaceState(null, '', '#article/' + article.id);
-      }
-
-      document.getElementById('articleModalCategory').textContent = article.category;
-      document.getElementById('articleModalReadTime').textContent = article.readTime;
-      document.getElementById('articleModalTitle').textContent = article.title;
-
-      const body = document.getElementById('articleModalBody');
-      body.scrollTop = 0;
-      body.innerHTML = article.blocks.map(function (block, idx) {
-        if (block.type === 'heading') {
-          return '<h3 class="text-base sm:text-lg font-bold text-ink pt-1">' + escapeHtml(block.text) + '</h3>';
-        }
-        if (block.type === 'paragraph') {
-          return '<p class="text-ink/85 leading-relaxed">' + formatRichText(block.text) + '</p>';
-        }
-        if (block.type === 'list') {
-          return (
-            '<ul class="space-y-2.5 text-ink/90">' +
-            (block.items || []).map(function (item) {
-              return '<li class="flex items-start gap-2.5"><span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>' + formatRichText(item) + '</span></li>';
-            }).join('') +
-            '</ul>'
-          );
-        }
-        if (block.type === 'code') {
-          return (
-            '<div class="rounded-2xl border border-line bg-paper overflow-hidden">' +
-              '<div class="px-4 py-2 border-b border-line bg-elevated flex items-center justify-between gap-2">' +
-                '<span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">' + escapeHtml(block.lang || 'CODE') + '</span>' +
-                '<button type="button" data-copy-article-code="' + idx + '" class="px-2.5 py-1 rounded-lg border border-line bg-surface font-mono text-[11px] font-semibold text-ink hover:border-accent hover:text-accent transition-colors">Копировать</button>' +
-              '</div>' +
-              '<pre class="code-scroll p-4 font-mono text-xs sm:text-[13px] text-ink overflow-x-auto leading-relaxed"><code>' + escapeHtml(block.code) + '</code></pre>' +
-            '</div>'
-          );
-        }
-        return '';
-      }).join('');
-
-      body.querySelectorAll('[data-copy-article-code]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const i = Number(btn.getAttribute('data-copy-article-code'));
-          if (article.blocks[i]) {
-            copyText(article.blocks[i].code, 'Код из статьи скопирован');
-          }
-        });
-      });
-
-      document.getElementById('articleModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeArticleModal(restoreHash) {
-      const modal = document.getElementById('articleModal');
-      if (modal.classList.contains('hidden')) return;
-      modal.classList.add('hidden');
-      state.activeArticleId = null;
-      document.body.style.overflow = '';
-      if (restoreHash) {
-        history.replaceState(null, '', '#' + state.activeTab);
-      }
-    }
-
-    function setActiveTab(tabId, updateHash) {
-      const valid = TABS.some(function (t) {
-        return t.id === tabId;
-      });
-      state.activeTab = valid ? tabId : 'all';
-      if (updateHash) {
-        history.replaceState(null, '', '#' + state.activeTab);
-      }
-      renderTabs();
-      renderTagFilters();
-      updateProgressAndWidget();
-      renderContent();
-    }
-
-    function handleHashRoute() {
-      const hash = window.location.hash.replace(/^#/, '');
-      if (!hash) {
-        closeLessonModal(false);
-        closeArticleModal(false);
-        setActiveTab('all', false);
-        return;
-      }
-
-      if (hash.indexOf('lesson/') === 0) {
-        const id = hash.slice(7);
-        const lesson = LESSONS.find(function (l) {
-          return l.id === id;
-        });
-        if (lesson) {
-          setActiveTab(lesson.categoryId, false);
-          openLessonModal(lesson.id, false);
-          return;
-        }
-      }
-
-      if (hash.indexOf('article/') === 0) {
-        const id = hash.slice(8);
-        const article = ARTICLES.find(function (a) {
-          return a.id === id;
-        });
-        if (article) {
-          setActiveTab('articles', false);
-          openArticleModal(article.id, false);
-          return;
-        }
-      }
-
-      closeLessonModal(false);
-      closeArticleModal(false);
-      setActiveTab(hash, false);
-    }
-
-    function init() {
-      document.getElementById('currentYear').textContent = String(new Date().getFullYear());
-      updateThemeUI();
-
-      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
-
-      const searchInput = document.getElementById('searchInput');
-      const clearSearchBtn = document.getElementById('clearSearchBtn');
-      const searchKbdHint = document.getElementById('searchKbdHint');
-
-      searchInput.addEventListener('input', function (e) {
-        state.searchQuery = e.target.value;
-        const hasVal = Boolean(state.searchQuery);
-        clearSearchBtn.classList.toggle('hidden', !hasVal);
-        searchKbdHint.classList.toggle('hidden', hasVal);
-        renderContent();
-      });
-
-      clearSearchBtn.addEventListener('click', function () {
-        state.searchQuery = '';
-        searchInput.value = '';
-        clearSearchBtn.classList.add('hidden');
-        searchKbdHint.classList.remove('hidden');
-        renderContent();
-        searchInput.focus();
-      });
-
-      document.getElementById('hideCompletedToggle').addEventListener('change', function (e) {
-        state.hideCompleted = e.target.checked;
-        renderContent();
-      });
-
-      document.querySelectorAll('[data-view-mode]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.viewMode = btn.getAttribute('data-view-mode');
-          try {
-            localStorage.setItem(STORAGE_VIEW_KEY, state.viewMode);
-          } catch (e) {}
-          renderTagFilters();
-          renderContent();
-        });
-      });
-
-      const resetBtn = document.getElementById('resetProgressBtn');
-      let resetConfirm = false;
-      let resetTimer = null;
-      resetBtn.addEventListener('click', function () {
-        if (!resetConfirm) {
-          resetConfirm = true;
-          resetBtn.textContent = 'Точно сбросить?';
-          clearTimeout(resetTimer);
-          resetTimer = setTimeout(function () {
-            resetConfirm = false;
-            resetBtn.textContent = 'Сбросить';
-          }, 3000);
-          return;
-        }
-        resetConfirm = false;
-        resetBtn.textContent = 'Сбросить';
-        state.completedIds.clear();
-        saveCompleted();
-        updateProgressAndWidget();
-        renderContent();
-        showToast('Прогресс обучения сброшен');
-      });
-
-      document.getElementById('closeLessonModalBtn').addEventListener('click', function () {
-        closeLessonModal(true);
-      });
-      document.getElementById('lessonModal').addEventListener('click', function (e) {
-        if (e.target.id === 'lessonModal') closeLessonModal(true);
-      });
-      document.getElementById('modalShareLessonBtn').addEventListener('click', function () {
-        if (!state.activeLessonId) return;
-        const url = window.location.origin + window.location.pathname + '#lesson/' + state.activeLessonId;
-        copyText(url, 'Ссылка на урок скопирована');
-      });
-      document.getElementById('modalPrevLessonBtn').addEventListener('click', function (e) {
-        const id = e.currentTarget.dataset.targetId;
-        if (id) openLessonModal(id, true);
-      });
-      document.getElementById('modalNextLessonBtn').addEventListener('click', function (e) {
-        const id = e.currentTarget.dataset.targetId;
-        if (id) openLessonModal(id, true);
-      });
-
-      document.getElementById('closeArticleModalBtn').addEventListener('click', function () {
-        closeArticleModal(true);
-      });
-      document.getElementById('articleModal').addEventListener('click', function (e) {
-        if (e.target.id === 'articleModal') closeArticleModal(true);
-      });
-      document.getElementById('modalShareArticleBtn').addEventListener('click', function () {
-        if (!state.activeArticleId) return;
-        const url = window.location.origin + window.location.pathname + '#article/' + state.activeArticleId;
-        copyText(url, 'Ссылка на статью скопирована');
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          closeLessonModal(true);
-          closeArticleModal(true);
-          return;
-        }
-        const tag = document.activeElement ? document.activeElement.tagName : '';
-        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
-        if ((e.key === '/' && !isTyping) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
-          e.preventDefault();
-          searchInput.focus();
-          searchInput.select();
-        }
-      });
-
-      window.addEventListener('hashchange', handleHashRoute);
-      handleHashRoute();
-    }
-
-    document.addEventListener('DOMContentLoaded', init);
-  </script>
+  <!-- Toast уведомление -->
+  <div id="toastContainer" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastMessage">Готово</span>
+  </div>
+
+  <!-- Данные -->
+  <script defer src="js/data/config.js"></script>
+  <script defer src="js/data/lessons.js"></script>
+  <script defer src="js/data/articles.js"></script>
+  <script defer src="js/data/tips.js"></script>
+
+  <!-- Логика приложения -->
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/render.js"></script>
+  <script defer src="js/modals.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>
