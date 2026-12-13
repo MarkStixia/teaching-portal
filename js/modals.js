@@ -94,7 +94,6 @@
 
   function applyTagsModal() {
     P.state.selectedTags = new Set(P.state.draftTags);
-    P.state.visibleLimit = P.PAGE_SIZE || 6;
     closeTagsModal();
     P.render.renderTagFilters();
     P.render.renderContent();

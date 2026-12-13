@@ -184,7 +184,6 @@
         } else {
           state.selectedTags.add(tag);
         }
-        state.visibleLimit = P.PAGE_SIZE || 6;
         renderTagFilters();
         renderContent();
       });
@@ -199,7 +198,6 @@
     if (clearTagsBtn) {
       clearTagsBtn.addEventListener('click', function () {
         state.selectedTags.clear();
-        state.visibleLimit = P.PAGE_SIZE || 6;
         renderTagFilters();
         renderContent();
       });
@@ -229,7 +227,6 @@
       state.searchQuery = '';
       state.selectedTags.clear();
       state.hideCompleted = false;
-      state.visibleLimit = P.PAGE_SIZE || 6;
       document.getElementById('searchInput').value = '';
       document.getElementById('clearSearchBtn').classList.add('is-hidden');
       document.getElementById('searchKbdHint').classList.remove('is-hidden');
@@ -367,9 +364,7 @@
       return;
     }
 
-    var shownCount = Math.min(state.visibleLimit, filtered.length);
-    var visible = filtered.slice(0, shownCount);
-    var hasMore = shownCount < filtered.length;
+    var visible = filtered;
 
     var listHtml = '';
     if (state.viewMode === 'grid') {
@@ -429,13 +424,7 @@
         '</div>';
     }
 
-    var footerHtml =
-      '<div class="catalog-footer">' +
-        '<span class="catalog-shown">Показано ' + shownCount + ' из ' + filtered.length + '</span>' +
-        (hasMore ? '<button type="button" id="showMoreLessonsBtn" class="btn catalog-more-btn">Показать ещё</button>' : '') +
-      '</div>';
-
-    area.innerHTML = listHtml + footerHtml;
+    area.innerHTML = listHtml;
 
     area.querySelectorAll('[data-open-lesson]').forEach(function (el) {
       el.addEventListener('click', function () {
@@ -450,13 +439,6 @@
       });
     });
 
-    var moreBtn = document.getElementById('showMoreLessonsBtn');
-    if (moreBtn) {
-      moreBtn.addEventListener('click', function () {
-        state.visibleLimit += (P.PAGE_SIZE || 6);
-        renderContent();
-      });
-    }
   }
 
   function renderContent() {

@@ -6,7 +6,6 @@
       return t.id === tabId;
     });
     P.state.activeTab = valid ? tabId : 'all';
-    P.state.visibleLimit = P.PAGE_SIZE || 6;
     if (updateHash) {
       history.replaceState(null, '', '#' + P.state.activeTab);
     }
@@ -72,7 +71,6 @@
 
     searchInput.addEventListener('input', function (e) {
       P.state.searchQuery = e.target.value;
-      P.state.visibleLimit = P.PAGE_SIZE || 6;
       var hasVal = Boolean(P.state.searchQuery);
       clearSearchBtn.classList.toggle('is-hidden', !hasVal);
       searchKbdHint.classList.toggle('is-hidden', hasVal);
@@ -81,7 +79,6 @@
 
     clearSearchBtn.addEventListener('click', function () {
       P.state.searchQuery = '';
-      P.state.visibleLimit = P.PAGE_SIZE || 6;
       searchInput.value = '';
       clearSearchBtn.classList.add('is-hidden');
       searchKbdHint.classList.remove('is-hidden');
@@ -92,7 +89,6 @@
     // Hide completed toggle
     document.getElementById('hideCompletedToggle').addEventListener('change', function (e) {
       P.state.hideCompleted = e.target.checked;
-      P.state.visibleLimit = P.PAGE_SIZE || 6;
       P.render.renderContent();
     });
 

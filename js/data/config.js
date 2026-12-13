@@ -26,13 +26,11 @@ window.PORTAL.TAG_GROUPS = [
   }
 ];
 
-window.PORTAL.PAGE_SIZE = 6;
-
 window.PORTAL.STORAGE = {
   DONE_KEY: 'dbcode_done_v1',
   LEGACY_DONE_KEY: 'dimka_portal_done_v2',
   THEME_KEY: 'dbcode_theme_v1',
-  VIEW_KEY: 'dbcode_view_v1'
+  VIEW_KEY: 'dbcode_view_v2'
 };
 
 window.PORTAL.LEGAL_BLOCKS = [

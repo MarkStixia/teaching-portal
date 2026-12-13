@@ -6,9 +6,9 @@
   function loadViewMode() {
     try {
       var v = localStorage.getItem(STORAGE.VIEW_KEY);
-      return v === 'grid' ? 'grid' : 'list';
+      return v === 'list' ? 'list' : 'grid';
     } catch (e) {
-      return 'list';
+      return 'grid';
     }
   }
 
@@ -30,7 +30,6 @@
     selectedTags: new Set(),
     draftTags: new Set(),
     searchQuery: '',
-    visibleLimit: P.PAGE_SIZE || 6,
     completedIds: loadCompleted(),
     openTipId: P.TIPS[0] ? P.TIPS[0].id : null,
     activeLessonId: null,

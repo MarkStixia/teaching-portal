@@ -366,25 +366,6 @@
   border-top: 1px solid var(--line-subtle);
 }
 
-/* Pagination Footer */
-.catalog-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 24px;
-}
-
-.catalog-shown {
-  font-size: 15px;
-  color: var(--ink-dim);
-}
-
-.catalog-more-btn {
-  min-width: 200px;
-}
-
 /* =========================================================
    ARTICLES GRID
    ========================================================= */
